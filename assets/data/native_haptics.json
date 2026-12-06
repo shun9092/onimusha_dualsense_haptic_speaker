@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "bank_sha256": "69e3807cba8cedeafbd8ca3773e4c3b0fa3cd70255e952bf8a28f9bbe06b59d5",
+  "renderer": "experimental: 60Hz HP Q3, 5ms tapers, common peak cap 0.10; authored RTPC/gain chain not fully reproduced",
+  "events": [
+    {
+      "event": 986179995,
+      "media": 964959973,
+      "wave_hash": "213dc424260d3dde35daf1a2499e3ae6d0f39bb8461cc644562f8da11471f446",
+      "length": 6824,
+      "semantic": "unclassified_original_player_haptics"
+    },
+    {
+      "event": 1102909873,
+      "media": 833955899,
+      "wave_hash": "c5f76aaf3cb9980780353b2d888fb51a69b7d9e2f6af8900e36dbc207c909f97",
+      "length": 6824,
+      "semantic": "unclassified_original_player_haptics"
+    },
+    {
+      "event": 1372651514,
+      "media": 607738034,
+      "wave_hash": "4dc640283250bbefce1c7ab61d3c55e83dbd95b84b8f120138f06a46882880a3",
+      "length": 125696,
+      "semantic": "unclassified_original_player_haptics"
+    },
+    {
+      "event": 3216246043,
+      "media": 229182543,
+      "wave_hash": "8391fbfdc49e4f9cc2ff1ded80fdbf9d334c5e102bf6352dd69f523f7879dfdf",
+      "length": 83412,
+      "semantic": "unclassified_original_player_haptics"
+    },
+    {
+      "event": 3437552762,
+      "media": 511516927,
+      "wave_hash": "d8eb9958cdc4f8946ecf00138ed4ddfcb138f3730ec8e6fefab561c247cf2371",
+      "length": 6824,
+      "semantic": "unclassified_original_player_haptics"
+    }
+  ]
+}

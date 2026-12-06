@@ -1,0 +1,65 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [standard, lite]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Build
+        shell: pwsh
+        run: |
+          $lite = '${{ matrix.flavor }}' -eq 'lite'
+          ./tools/Build.ps1 -Lite:$lite
+      - name: Isolated installer and recovery checks
+        shell: pwsh
+        run: |
+          $lite = '${{ matrix.flavor }}' -eq 'lite'
+          ./tools/Test.ps1 -Lite:$lite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onimusha-${{ matrix.flavor }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: onimusha-*
+          merge-multiple: true
+          path: dist
+      - name: Publish release and description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          notes="docs/releases/${RELEASE_TAG}.md"
+          if [ -f "$notes" ]; then
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱 ${RELEASE_TAG}" --notes-file "$notes"
+          else
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱 ${RELEASE_TAG}" --generate-notes
+          fi

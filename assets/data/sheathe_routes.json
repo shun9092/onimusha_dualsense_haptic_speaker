@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "validated": true,
+  "start_event": 2329946056,
+  "seat_event": null,
+  "cancel_events": [],
+  "seat_source": "sword_hidden_in_sheath_action",
+  "validation_scope": "Three recorded sheath cycles, action 0/4 only; other weapon switching untested. Seat is visibility proxy, not confirmed physical collision.",
+  "seat_sound_candidate": 1607542062,
+  "timing_note": "Missing walking audio fallback calibrated to observed median cue phase .374 + existing .100 grace; standing routes frozen.",
+  "walking_completion_game_seconds": 0.374,
+  "standing_insert_game_seconds": 1.027,
+  "standing_to_moving_pose_game_seconds": 2.3,
+  "walking_insert_onset_game_seconds": 0.15
+}

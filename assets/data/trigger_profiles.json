@@ -1,0 +1,49 @@
+{
+  "source": "local game assets",
+  "profiles": [
+    {
+      "_Type": 0,
+      "_Which": 0,
+      "_Frequency": 0.3,
+      "_IsMultiPosition": true,
+      "_PowerList": [
+        0.2,
+        0.2,
+        0.3,
+        0.4,
+        0.4,
+        0.5,
+        0.5,
+        0.6,
+        0.6,
+        0
+      ],
+      "_Power": 0.01,
+      "_StartPressPosition": 0,
+      "_EndPressPosition": 1,
+      "_EndPower": 0.9
+    },
+    {
+      "_Type": 1,
+      "_Which": 1,
+      "_Frequency": 0.5,
+      "_IsMultiPosition": true,
+      "_PowerList": [
+        0,
+        0,
+        0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "_Power": 1,
+      "_StartPressPosition": 0.2,
+      "_EndPressPosition": 0.9,
+      "_EndPower": 0.8
+    }
+  ]
+}
