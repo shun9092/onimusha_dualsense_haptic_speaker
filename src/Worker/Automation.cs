@@ -86,7 +86,7 @@ static class SupervisedWorker
         if(!name.StartsWith($"Local\\OnimushaHaptics.{parent}.",StringComparison.Ordinal))throw new InvalidDataException("Invalid lease name");
         var config=Configuration.Read();game=Automation.BindGame(int.Parse(Automation.Arg(args,"--game-pid")!),long.Parse(Automation.Arg(args,"--game-created")!),config.Game);
         lease=new(name,false,parent);lease.PublishWorkerPid();lease.WorkerBeat();
-        try{using var self=Process.GetCurrentProcess();Files.Save(Files.Data("worker-launch.json"),new{version="3.23.1",pid=Environment.ProcessId,steam_overlay_in_process=self.Modules.Cast<ProcessModule>().Any(m=>m.ModuleName.StartsWith("gameoverlayrenderer",StringComparison.OrdinalIgnoreCase)),dualsense_hid_visible=Hid.Find().Count,steam_env=Environment.GetEnvironmentVariable("SteamGameId")!=null,at=DateTimeOffset.Now.ToString("o")});}catch(Exception e){Files.Log("Worker diagnostics skipped: "+e.Message);}
+        try{using var self=Process.GetCurrentProcess();Files.Save(Files.Data("worker-launch.json"),new{version="3.24.2",pid=Environment.ProcessId,steam_overlay_in_process=self.Modules.Cast<ProcessModule>().Any(m=>m.ModuleName.StartsWith("gameoverlayrenderer",StringComparison.OrdinalIgnoreCase)),dualsense_hid_visible=Hid.Find().Count,steam_env=Environment.GetEnvironmentVariable("SteamGameId")!=null,at=DateTimeOffset.Now.ToString("o")});}catch(Exception e){Files.Log("Worker diagnostics skipped: "+e.Message);}
     }
     public static bool Tick()
     {if(lease==null)return true;lease.WorkerBeat();return lease.ParentAge<6&&game?.HasExited==false;}
@@ -122,7 +122,7 @@ static class Supervisor
         DateTime lastRequestStamp=DateTime.MinValue;
         void Status()
         {
-            var state=new{version="3.23.1",supervisor_pid=Environment.ProcessId,supervisor_session=supervisorSession,game_id=gameId,game_pid=gamePid,running=!game.HasExited,worker_pid=worker?.Id,worker_running=worker!=null&&!worker.HasExited,generation,manual_stop=manual,fault,reason};
+            var state=new{version="3.24.2",supervisor_pid=Environment.ProcessId,supervisor_session=supervisorSession,game_id=gameId,game_pid=gamePid,running=!game.HasExited,worker_pid=worker?.Id,worker_running=worker!=null&&!worker.HasExited,generation,manual_stop=manual,fault,reason};
             Files.Atomic(Files.Data("supervisor.status.json"),state);Files.Atomic(Path.Combine(uiData,"onimusha_haptics_status.json"),state);
         }
         void StopOwned()

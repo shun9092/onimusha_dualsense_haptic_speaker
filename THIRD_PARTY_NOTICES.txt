@@ -15,7 +15,7 @@ SHA-256: ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481
 The complete PortAudio license follows at the end of this file.
 
 The release contains the PortAudio DLL only. Python, the sounddevice wrapper,
-and the ASIO SDK are not bundled. The standard EXE bundles the .NET 9 runtime; the Lite build uses the installed .NET 9 Windows Desktop Runtime.
+and the ASIO SDK are not bundled. The EXE bundles the .NET 9 runtime.
 
 SETUP DEPENDENCIES
 
@@ -85,3 +85,6 @@ The data/user files are tuned tactile reference profiles. Full game audio caches
 
 DUALSENSE SPEAKER
 assets/bin/speaker_bank_patches.json lists only file paths, SHA-256 hashes, byte offsets and volume values. The sound banks themselves are extracted from the user's own PC game at install time and are never distributed. ree-pak-cli (https://github.com/eigeen/ree-pak-rs) is downloaded at setup with a pinned SHA-256.
+
+PS5 HAPTIC VERSION
+assets/bin/ps5_haptics_spec.json lists only Wwise event/media IDs, controller-haptics send levels (dB), bank paths and SHA-256 hashes derived from data analysis. The haptic waves are rendered from the user's own PC game at install time and are never distributed. No PS5 file is included.

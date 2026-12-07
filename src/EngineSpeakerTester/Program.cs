@@ -25,7 +25,7 @@ sealed class Window:Form
   install.SetBounds(20,91,190,40);diagnose.SetBounds(226,91,190,40);start.SetBounds(432,91,208,40);
   level.SetBounds(20,149,150,28);volume.SetBounds(170,140,470,45);haptics.Location=new Point(20,195);stop.SetBounds(432,188,208,40);existing.Location=new Point(20,225);status.SetBounds(20,276,620,126);
   Controls.AddRange([description,install,diagnose,start,level,volume,haptics,existing,stop,status]);level.Text="엔진 음량 50%";volume.ValueChanged+=(_,_)=>level.Text=$"엔진 음량 {volume.Value}%";
-  status.Text="3.22.8: 스피커 믹서 음량은 은행 파일 패치(LooseFileLoader)로 PS5 값을 적용합니다.\n플러그인은 스피커 버스만 USB로 연결합니다. 게임을 켜고 엔진 출력 시작.\n패링·가드·파괴와 혼흡수·베기 소리를 함께 확인한 뒤 중지하세요.";
+  status.Text="3.22.8: 스피커 믹서 음량은 뱅크 파일 패치(LooseFileLoader)로 PS5 값을 적용합니다.\n플러그인은 스피커 버스만 USB로 연결합니다. 게임을 켜고 엔진 출력 시작.\n패링·가드·파괴와 혼흡수·베기 소리를 함께 확인한 뒤 중지하세요.";
   install.Click+=async(_,_)=>await Install();diagnose.Click+=async(_,_)=>await Run(true);start.Click+=async(_,_)=>await Run(false);stop.Click+=(_,_)=>Stop();
   timer.Tick+=(_,_)=>{if(stopping)Stop();if(child is {HasExited:false})ShowStatus();};timer.Start();
   FormClosing+=async(_,e)=>{if(busy){e.Cancel=true;return;}if(child is {HasExited:false}&&!closing){e.Cancel=true;closing=true;Stop();await child.WaitForExitAsync();Close();}};
@@ -63,7 +63,7 @@ sealed class Window:Form
    string file=Path.Combine(Game,"reframework/data/onimusha_engine_speaker_status.json");if(!File.Exists(file))return;var s=JsonNode.Parse(File.ReadAllText(file))!;
    string reason=s["reason"]?.ToString()??"응답 대기";
    string text=reason switch{"diagnostic_ready"=>"엔진 함수와 USB 출력 장치 확인 완료", "engine_speaker_route_active"=>"엔진 출력 경로 설정 요청 완료 · 실제 소리를 확인하세요", "engine_speaker_route_muted"=>"출력 경로 연결됨 · 게임 화면으로 돌아가세요", "opening_secondary_output"=>"전용 USB 출력을 준비 중입니다", "waiting_for_sound_engine"=>"게임 사운드 엔진 초기화 대기", "stopped_and_restored"=>"원래 출력 경로로 복원 완료","native_api_exception_game_restart_required"=>"엔진 호출 예외가 기록됐습니다. 게임 재실행이 필요합니다.","waiting_for_single_usb_audio_device"=>"USB 듀얼센스 오디오 장치 1개를 확인하세요.",_=>reason};
-   if(!stopping)status.Text=text+"\n은행 로드: "+s["load_result"]+" · 출력 생성: "+s["add_result"]+" · 버스 연결: "+s["bus_result"]+" · 감쇠 해제: "+s["speaker_level_result"]+"\nUSB 신호 최대치: "+s["endpoint_all_app_peaks"]+" · 오류: "+s["error"];
+   if(!stopping)status.Text=text+"\n뱅크 로드: "+s["load_result"]+" · 출력 생성: "+s["add_result"]+" · 버스 연결: "+s["bus_result"]+" · 감쇠 해제: "+s["speaker_level_result"]+"\nUSB 신호 최대치: "+s["endpoint_all_app_peaks"]+" · 오류: "+s["error"];
   }catch(IOException){}catch(System.Text.Json.JsonException){}
  }
  async Task Run(bool diagnostic)

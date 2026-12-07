@@ -1,7 +1,7 @@
-﻿param([switch]$Lite,[switch]$SkipNative)
+﻿param([switch]$SkipNative)
 $ErrorActionPreference='Stop'
 $taskRoot=Split-Path $PSScriptRoot -Parent
-$taskFlavor=if($Lite){'lite'}else{'standard'}
+$taskFlavor='standard'
 $taskStage=Join-Path $taskRoot ('.build\'+$taskFlavor)
 $taskAsset=Join-Path $taskRoot 'assets'
 $taskNative=Join-Path $taskAsset 'native\OnimushaHapticsLoader.dll'
@@ -21,7 +21,7 @@ $taskPA=Join-Path $taskAsset 'bin\libportaudio64bit.dll'
 if((Get-FileHash -LiteralPath $taskPA).Hash -ne 'ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481'){throw 'PortAudio checksum mismatch'}
 $env:NUGET_PACKAGES=Join-Path $taskRoot '.build\nuget-packages'
 $env:NUGET_HTTP_CACHE_PATH=Join-Path $taskRoot '.build\nuget-http'
-$taskSelf=if($Lite){'false'}else{'true'}
+$taskSelf='true'
 $taskWorker=Join-Path $taskStage 'worker'
 & dotnet publish (Join-Path $taskRoot 'src\Worker\OnimushaDualSense.csproj') -c Release -r win-x64 --self-contained $taskSelf -p:UseAppHost=true -p:NuGetAudit=false -o $taskWorker
 if($LASTEXITCODE -ne 0){throw 'Worker publish failed'}
@@ -30,7 +30,7 @@ if($LASTEXITCODE -ne 0){throw 'Payload generation failed'}
 & dotnet publish (Join-Path $taskRoot 'src\Manager\Manager.csproj') -c Release --self-contained $taskSelf -p:NuGetAudit=false -o (Join-Path $taskStage 'app')
 if($LASTEXITCODE -ne 0){throw 'Manager publish failed'}
 $taskDist=Join-Path $taskRoot 'dist';$null=New-Item -ItemType Directory -Force -Path $taskDist
-$taskName=if($Lite){'Onimusha-Haptics-Lite.exe'}else{'Onimusha-Haptics.exe'}
+$taskName='Onimusha-Haptics.exe'
 $taskExe=Join-Path $taskDist $taskName
 Copy-Item -LiteralPath (Join-Path $taskStage 'app\Onimusha-Haptics.exe') -Destination $taskExe -Force
 ((Get-FileHash -LiteralPath $taskExe).Hash.ToLowerInvariant()+'  '+$taskName)|Set-Content -LiteralPath ($taskExe+'.sha256') -Encoding ASCII

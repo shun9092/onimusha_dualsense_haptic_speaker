@@ -1,5 +1,7 @@
 # 다운로드·설치 방법
 
+**한국어** · [English](DOWNLOAD.en.md)
+
 ## 1. 무엇을 받나요?
 
 [최신 릴리스](https://github.com/shun9092/onimusha_dualsense_haptic_speaker/releases/latest) 페이지 아래쪽 **Assets**에서 하나만 받으면 됩니다.
@@ -7,7 +9,6 @@
 | 파일 | 이런 분께 |
 | --- | --- |
 | **`Onimusha-Haptics.exe`** (권장) | 대부분의 사용자. .NET 설치가 필요 없습니다. |
-| `Onimusha-Haptics-Lite.exe` | 이미 [.NET 9 Windows Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/9.0)가 설치된 PC에서 작은 파일을 원할 때 |
 | `*.sha256` | 받은 파일이 손상되지 않았는지 확인용 (선택) |
 
 `Source code (zip)`은 개발자용입니다. 일반 사용자는 받을 필요가 없습니다.
@@ -35,6 +36,7 @@
 
 - **Steam에서 게임을 실행**하기만 하면 햅틱·트리거·스피커가 자동으로 시작됩니다.
 - 스피커 음량이나 사용 여부는 관리창의 **듀얼센스 스피커 출력** 체크와 음량 막대로 바꿉니다.
+- **햅틱 버전 선택…**을 누르면 피드백마다 PC판 / PS5판을 고를 수 있습니다. 게임을 끈 상태에서 **▶ 샘플**을 누르면 PS5판 → PC 모드 순서로 직접 느껴볼 수 있습니다. 고른 뒤 **저장**을 누르세요. 처음에는 모두 PC입니다.
 - 잠시 쓰고 싶지 않으면 게임을 끈 상태에서 **자동 실행 끄기**를 누릅니다. 다시 쓰려면 **자동 실행 켜기**를 누릅니다.
 
 ## 5. 업데이트
@@ -47,9 +49,15 @@
 
 게임을 종료하고 관리창의 **제거**를 누릅니다.
 
-- 게임에 추가한 스크립트·플러그인·스피커 사운드 파일을 지웁니다.
-- REFramework 파일 로더 설정을 원래대로 돌립니다.
-- 음원 캐시(`reframework/Onimusha-Haptics-Assets`)와 설정은 다시 설치할 때를 위해 남깁니다. 용량 정리가 필요하면 [STORAGE.md](docs/STORAGE.md)를 보세요.
+- 설치 전에 있던 원래 파일과 REFramework 파일 로더 설정을 되돌립니다.
+- 이 프로그램이 설치한 자료를 **남김없이 삭제**합니다.
+  - 스크립트 3개, 플러그인 2개와 설정 파일, 스피커 사운드 파일 15개(비게 된 `natives` 폴더 포함)
+  - `reframework/Onimusha-Haptics-Auto`(실행 파일·백업), `reframework/Onimusha-Haptics-Assets`(음원 캐시)
+  - `reframework/data`의 이 모드 상태 파일, `%LOCALAPPDATA%\OnimushaHaptics`(설정·설치 기록)
+- **다른 모드, 게임 원본 파일, 기존 원본 모드 폴더(`Onimusha-DualSense*`)는 지우지 않습니다.**
+- 다시 쓰려면 관리창에서 **설치**를 누르면 처음부터 새로 설치(클린 설치)합니다.
+
+> 테스트·빌드 환경과 동작 보장 범위는 [README의 테스트·빌드 환경](README.md#테스트빌드-환경)을 보세요.
 
 ## 7. 문제 해결
 

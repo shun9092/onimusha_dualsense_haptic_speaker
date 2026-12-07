@@ -221,6 +221,7 @@ static class Bridge
         var mixer = new Mixer(samples, config.Gain){CatchUpToWallClock=false,Speaker=speaker?.Pcm};
         if(speaker!=null)Files.Log($"USB controller speaker test enabled: {speaker.EventCount} matched event graphs; independent random rules, incomplete DSP emulation.");
         if (PrototypeHost.Enabled) { DefenseAnchors.Configure(samples, extensions); OriginalHaptics.Load(samples,extensions);SheatheRuntime.Register(extensions);FlickMotion.Register(samples,extensions);StaggerFinisher.Register(samples,extensions); }
+        Ps5Haptics.Load(samples, extensions, Ps5Haptics.Choices(Files.Read(Files.At("config.json"))), config.Gain);
         using var prototype = PrototypeHost.Enabled ? new PrototypeController(config.Game, mixer) : null;
         var queue = new FeedbackQueue(mixer, extensions, Files.Log);
         var inbox = new Inbox(){DropInitialEvents=SupervisedWorker.Active};
@@ -330,6 +331,7 @@ static class Bridge
                                             if (ev["defense_kind"] is JsonNode defense) queue.SetDefense(defense.GetValue<string>(), now);
                                             if(SheatheRuntime.Event(id,now)){Files.Log($"Sheathe event {id} seq={ev["seq"]}");continue;}
                                             if(extensions.Available.TryGetValue(id,out var interrupt)&&interrupt.Kind is "attack" or "contact" or "parry" or "deflect" or "guard" or "damage" or "dodge")SheatheRuntime.Cancel();
+                                            FeedbackSeen.Note(id, DateTimeOffset.Now);
                                             if (id == "soul") soulPulseUntil = eventTime + SoulTriggerPulseSeconds;
                                             queue.Extended(id, ev["seq"]!.GetValue<long>(), ev["frame"]!.GetValue<long>(), eventTime, ev["switches"], ev["technique"]?.GetValue<string>() ?? "", ev["defense_kind"]?.GetValue<string>());
                                         }
@@ -431,6 +433,7 @@ static class Bridge
                         lua_stale_events_dropped = state?["stale_events_dropped"]?.DeepClone(),
                         engine_speaker=engineSpeaker?.ReadStatus(),controller_speaker=speaker?.Status(),session = inbox.Session, heartbeat_age = now - inbox.Last, lua_errors = state?["errors"]?.DeepClone() })) lastStatus = now;
                 }
+                FeedbackSeen.Flush(now);
                 if (seconds > 0 && now - began >= seconds) break;
                 Thread.Sleep(CompanionLoopSleepMilliseconds);
             }
@@ -438,6 +441,7 @@ static class Bridge
         }
         finally
         {
+            FeedbackSeen.Flush(0, force: true);
             speaker?.Stop();
             engineSpeaker?.Stop();
             if(speaker!=null||engineSpeaker!=null)hid.TrySend(Protocol.Report(audio:false,speakerVolume:0),Files.Now);

@@ -12,13 +12,9 @@
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/Build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/Test.ps1
-
-# 작은 배포본: 실행 PC에 .NET 9 Windows Desktop Runtime x64 필요
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/Build.ps1 -Lite
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/Test.ps1 -Lite
 ```
 
-산출물은 `dist/Onimusha-Haptics.exe` 및 `dist/Onimusha-Haptics-Lite.exe`입니다. 각 파일의 `.sha256`도 생성합니다. `.build`는 빌드/검사 임시 자료이며 Git에 포함하지 않습니다. 첫 빌드는 게임 없이 가능합니다. 실제 자료 추출과 출력은 사용자의 게임·컨트롤러가 필요합니다.
+산출물은 `dist/Onimusha-Haptics.exe`와 `.sha256`입니다. `.build`는 빌드/검사 임시 자료이며 Git에 포함하지 않습니다. 첫 빌드는 게임 없이 가능합니다. 실제 자료 추출과 출력은 사용자의 게임·컨트롤러가 필요합니다.
 
 `src/Worker`는 게임 이벤트·햅틱·자료 준비, `src/Manager`는 관리창·설치, `src/Native`는 REFramework의 작은 자동 기동 DLL입니다. `assets`는 설정·Lua·메타데이터·사용자 햅틱 참조·PortAudio 의존성입니다. native PC 미디어·전체 prepared WAV 캐시·개인 테스트 로그는 저장소에 넣지 않습니다.
 
@@ -36,13 +32,13 @@ GitHub 계정의 인증 정보는 저장소에 넣지 않습니다. 토큰 문�
 
 ## 자동 빌드·릴리스
 
-- main push / pull request / 수동 workflow 실행: Windows에서 일반판과 Lite 빌드·격리 검사 후 Actions 아티팩트 업로드.
-- `v*` 태그 push: 위 검사를 통과한 일반판/Lite/해시를 GitHub Release에 첨부.
+- main push / pull request / 수동 workflow 실행: Windows에서 빌드·격리 검사 후 Actions 아티팩트 업로드.
+- `v*` 태그 push: 위 검사를 통과한 EXE와 해시를 GitHub Release에 첨부.
 - 릴리스 설명은 `docs/releases/<태그>.md`를 사용하고, 없으면 변경 이력을 기반으로 생성합니다.
 
 ```powershell
-git tag v3.20.0
-git push origin v3.20.0
+git tag v3.24.2
+git push origin v3.24.2
 ```
 
 버전 업데이트 시 `Backend.Version`, Manager의 csproj 버전, payload 버전 및 변경 이력을 함께 갱신하세요. 다른 태그를 이미 공개한 커밋에 덮어쓰지 말고 새로운 버전을 사용하세요. Actions 탭에서 빌드 로그와 결과를 확인할 수 있습니다.

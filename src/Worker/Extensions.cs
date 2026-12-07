@@ -214,7 +214,7 @@ sealed class ExtendedEffects
 sealed class FeedbackQueue(Mixer mixer, ExtendedEffects effects, Action<string> log, Func<double>? clock = null)
 {
     readonly Func<double> readClock = clock ?? (() => Files.Now);
-    record Request(string Id, long Sequence, long Frame, double Time, ExtraEffect Extra, bool Layer = false, string Technique = "", bool Contact = false, bool ParryContact = false, bool GuardSource = false);
+    record Request(string Id, long Sequence, long Frame, double Time, ExtraEffect Extra, bool Layer = false, string Technique = "", bool Contact = false, bool ParryContact = false, bool GuardSource = false, bool Ps5 = false);
     readonly List<Request> pending = [];
     readonly Dictionary<string, double> cooldowns = [];
     readonly Dictionary<string, int> nextVariant = [];
@@ -343,6 +343,14 @@ sealed class FeedbackQueue(Mixer mixer, ExtendedEffects effects, Action<string> 
     {
         if (NativeBow) { Skip(id, "native_bow", sequence, frame); return; }
         if (!effects.Available.TryGetValue(id, out var effect)) { Skip(id, "unavailable", sequence, frame); return; }
+        if (Ps5Haptics.IsAdded(effect))
+        {
+            // PS5-only event: added on top of the PC base (mixed like the PS5 haptics bus), PS5 mode only.
+            if (!Ps5Haptics.Enabled) { Skip(id, "ps5_mode_off", sequence, frame); return; }
+            if (now - cooldowns.GetValueOrDefault(id, double.NegativeInfinity) < effect.Cooldown) { Skip(id, "cooldown", sequence, frame); return; }
+            cooldowns[id] = now; var added = effects.Variants[id]; int next = nextVariant.GetValueOrDefault(id); nextVariant[id] = next + 1;
+            pending.Add(new(added[next % added.Length], sequence, frame, now, effect, Layer: true, Ps5: true)); return;
+        }
         if(PrototypeHost.Enabled&&StaggerFinisher.MuteSource(id,sequence,now)){Skip(id,"stagger_wait_for_actual_hit",sequence,frame);return;}
         if(effect.Kind=="native_haptic" && (OriginalHaptics.PrototypeOwnsOutput || !OriginalHaptics.CanPlay(OriginalHaptics.Mode,defenseKind ?? DefenseKind,PrototypeHost.CurrentSpecialKind)
             || !OriginalHaptics.CanPlay(OriginalHaptics.Mode,DefenseKind,PrototypeHost.CurrentSpecialKind)))
@@ -430,6 +438,12 @@ sealed class FeedbackQueue(Mixer mixer, ExtendedEffects effects, Action<string> 
             int index = nextVariant.GetValueOrDefault(id);
             sample = variants[index % variants.Length]; nextVariant[id] = index + 1;
         }
+        if (Ps5Haptics.TryReplace(id, sample, effects, out var ps5Sample))
+        {
+            // Both versions exist and PS5 mode is selected: same gates as the PC mod, PS5 rendition of the same sound.
+            if (ps5Sample == null) { Skip(id, "ps5_branch_without_haptics", sequence, frame); return; }
+            pending.Add(new(ps5Sample, sequence, frame, now, effect, layer, Ps5: true)); return;
+        }
         if (cut && effects.CutSamples.TryGetValue(sample, out var cutSample)) sample = cutSample;
         if(flick){if(!motionFlick)sample=mixer.PrepareImpact(sample,"flick");log($"Finisher recovery flick candidate source={id}; output=short_blade_release");}
         else if(UserProfiles.Enabled && (clash || anchored is "guard" or "deflect"))
@@ -456,6 +470,15 @@ sealed class FeedbackQueue(Mixer mixer, ExtendedEffects effects, Action<string> 
         if (!acknowledged) return;
         foreach (var p in pending)
         {
+            if (p.Ps5)
+            {
+                if (!p.Layer) { parryVoices.Clear(); mixer.Stop("replace_by:"+p.Extra.Id); activePriority = p.Extra.Priority; activeKind = p.Extra.Kind; activeBaseFriction = false; activeBaseOwner = null; recentGuard = null; }
+                bool FreshPs5() => now + Math.Max(0, readClock() - began) - p.Time < Inbox.EventLifetimeSeconds;
+                if (!mixer.Play(p.Id, level: Ps5Haptics.OutputLevel, canStart: FreshPs5) && !mixer.Play(p.Id + Ps5Haptics.Alias, level: Ps5Haptics.OutputLevel, canStart: FreshPs5)) { Skip(p.Extra.Id, FreshPs5() ? "mixer_rejected" : "expired_loading_sample", p.Sequence, p.Frame); continue; }
+                ExtraPlays[p.Extra.Id] = ExtraPlays.GetValueOrDefault(p.Extra.Id) + 1;
+                log($"PS5 haptic PLAY id={p.Extra.Id} event={p.Sequence} sample={p.Id} layer={p.Layer}");
+                continue;
+            }
             if (!p.Layer) { parryVoices.Clear(); mixer.Stop("replace_by:"+p.Extra.Id); activePriority = p.Extra.Priority; activeKind = p.Extra.Kind; activeBaseFriction = false; activeBaseOwner = null; }
             string selected = p.Id;
             bool friction = p.Extra.Kind == "parry";

@@ -1,0 +1,4424 @@
+{
+ "version": "3.24.0",
+ "note": "PS5 controller-haptics send levels (Wwise aux 1597224255 -> bus 3800596209). 1.0 digital = full scale assumed. Rendered from the user's own PAK at install time.",
+ "filter": {
+  "highpass_hz": 60,
+  "q": 3
+ },
+ "max_seconds": 3.0,
+ "fade_seconds": 0.3,
+ "banks": [
+  {
+   "path": "natives/stm/sound/wwise/em304_00.sbnk.1.x64",
+   "sha256": "9a20b89ccc2c0c88d52ab963407e9377622f861a72e4070177fd2ae327eadbfa"
+  },
+  {
+   "path": "natives/stm/sound/wwise/em_cmn_efx.sbnk.1.x64",
+   "sha256": "323ef0f81e30e48923dcc6879e43bf9e2b11bce88adfdfb8d565f1cf7154f687"
+  },
+  {
+   "path": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64",
+   "sha256": "4db2f7ccea91674943de131ce8050a3a5eeb8a6424375092d30ae33fd25215fe"
+  },
+  {
+   "path": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64",
+   "sha256": "c57edc07130643a494d8c40daccf5b6c59e06b09f4a73c97b0a0417353ec02fe"
+  },
+  {
+   "path": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64",
+   "sha256": "706fffb3d52196fbc78cebce7a37e6309f5c48fb34ab5d7cbc5a3d58b4d685cf"
+  },
+  {
+   "path": "natives/stm/sound/wwise/item_cmn.sbnk.1.x64",
+   "sha256": "ef715b24082c6eb4a2d15ca2bfbf422604aa8664964e2c22dead9e50eb87a81f"
+  },
+  {
+   "path": "natives/stm/sound/wwise/pl000.sbnk.1.x64",
+   "sha256": "f65325932a5e7aef457c64801bd9e17a9f38549510370a3a874df02d68d8b325"
+  },
+  {
+   "path": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64",
+   "sha256": "bcf1337edbb581934a7623fa19d2f72de112eb94b254f1d4ed47ec9905655252"
+  },
+  {
+   "path": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64",
+   "sha256": "360b42fd1861823f84feca015a6766ddf8ddadfce16389de1632f404d24b2f1b"
+  },
+  {
+   "path": "natives/stm/sound/wwise/pl_cmn_haptics.sbnk.1.x64",
+   "sha256": "69e3807cba8cedeafbd8ca3773e4c3b0fa3cd70255e952bf8a28f9bbe06b59d5"
+  },
+  {
+   "path": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64",
+   "sha256": "754d63c8f25e5526bd7e868536c1eda7597e03c30e494cfae942ac0a04fc289a"
+  }
+ ],
+ "events": [
+  {
+   "event": 250823922,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ud328\ub9c1\u00b7\uccd0\ub0b4\uae30",
+   "max_send_db": 7.5,
+   "variants": [
+    {
+     "media": 778242147,
+     "send_db": 7.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 408193287,
+     "send_db": 7.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 121920723,
+     "send_db": 7.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uccd0\ub0b4\uae30"
+  },
+  {
+   "event": 2024084845,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ud328\ub9c1\u00b7\uccd0\ub0b4\uae30",
+   "max_send_db": -8.0,
+   "variants": [
+    {
+     "media": 943831722,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 2267520,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 270841810,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud328\ub9c1 (\uce7c \ub9de\ub310)"
+  },
+  {
+   "event": 3420340655,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ud328\ub9c1\u00b7\uccd0\ub0b4\uae30",
+   "max_send_db": -13.5,
+   "variants": [
+    {
+     "media": 225982234,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 405385780,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1070902316,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 228370757,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud328\ub9c1 \ud574\uc81c"
+  },
+  {
+   "event": 2972193932,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 11.0,
+   "variants": [
+    {
+     "media": 1028195199,
+     "send_db": 11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": 11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": 11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 505860148,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 727404944,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 473693281,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 01"
+  },
+  {
+   "event": 3040290239,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 11.0,
+   "variants": [
+    {
+     "media": 943831722,
+     "send_db": 11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": 11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": 11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 505860148,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 727404944,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 473693281,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 02"
+  },
+  {
+   "event": 740317538,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 10.0,
+   "variants": [
+    {
+     "media": 1028195199,
+     "send_db": 10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": 10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": 10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 270841810,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 2267520,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 2267520,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 270841810,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 03"
+  },
+  {
+   "event": 3089478353,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 10.0,
+   "variants": [
+    {
+     "media": 1028195199,
+     "send_db": 10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": 10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": 10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 270841810,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 2267520,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 2267520,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 270841810,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 04"
+  },
+  {
+   "event": 539370176,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 8.0,
+   "variants": [
+    {
+     "media": 372607693,
+     "send_db": 8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028920044,
+     "send_db": 8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 993683522,
+     "send_db": 8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 05"
+  },
+  {
+   "event": 584460785,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 7.0,
+   "variants": [
+    {
+     "media": 556725424,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 640772744,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 76404979,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 06"
+  },
+  {
+   "event": 1063236643,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 7.0,
+   "variants": [
+    {
+     "media": 359807742,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 284204389,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 98428050,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 07"
+  },
+  {
+   "event": 1169882926,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 7.0,
+   "variants": [
+    {
+     "media": 36206524,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 774297604,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 425482455,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 08"
+  },
+  {
+   "event": 4275694189,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 7.0,
+   "variants": [
+    {
+     "media": 239835928,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 973061194,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 885611842,
+     "send_db": 7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 09"
+  },
+  {
+   "event": 878851150,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 6.0,
+   "variants": [
+    {
+     "media": 696091634,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 823950666,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 10"
+  },
+  {
+   "event": 1211916826,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 6.0,
+   "variants": [
+    {
+     "media": 810221043,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 785427976,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 421340712,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 11"
+  },
+  {
+   "event": 3319183025,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 6.0,
+   "variants": [
+    {
+     "media": 315532156,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 5675201,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 476178530,
+     "send_db": 6.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 12"
+  },
+  {
+   "event": 2970615489,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 5.0,
+   "variants": [
+    {
+     "media": 493922565,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 823209079,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 13"
+  },
+  {
+   "event": 3024066003,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 5.0,
+   "variants": [
+    {
+     "media": 212862115,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 24395,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 14"
+  },
+  {
+   "event": 4016643060,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 5.0,
+   "variants": [
+    {
+     "media": 1028195199,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 239835928,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 973061194,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 885611842,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 15"
+  },
+  {
+   "event": 4052687192,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 5.0,
+   "variants": [
+    {
+     "media": 505860148,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 473693281,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 727404944,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 16"
+  },
+  {
+   "event": 294535999,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.5,
+   "variants": [
+    {
+     "media": 984308371,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 463974031,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 17"
+  },
+  {
+   "event": 1044807553,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.5,
+   "variants": [
+    {
+     "media": 376552503,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 223974206,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 18"
+  },
+  {
+   "event": 1525635541,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.5,
+   "variants": [
+    {
+     "media": 463974031,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 984308371,
+     "send_db": 4.5,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 19"
+  },
+  {
+   "event": 492810565,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.0,
+   "variants": [
+    {
+     "media": 457777818,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 411984131,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1035713474,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 20"
+  },
+  {
+   "event": 1816713162,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.0,
+   "variants": [
+    {
+     "media": 984308371,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 463974031,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 632203503,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1006882398,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 21"
+  },
+  {
+   "event": 2045083618,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.0,
+   "variants": [
+    {
+     "media": 970413467,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 368680991,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 369775136,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 22"
+  },
+  {
+   "event": 2126147272,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.0,
+   "variants": [
+    {
+     "media": 904825448,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 193257947,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 903844597,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 23"
+  },
+  {
+   "event": 3224757171,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 4.0,
+   "variants": [
+    {
+     "media": 411984131,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1035713474,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 457777818,
+     "send_db": 4.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 24"
+  },
+  {
+   "event": 3656656881,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 3.0,
+   "variants": [
+    {
+     "media": 204085376,
+     "send_db": 3.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 980354329,
+     "send_db": 3.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 420897404,
+     "send_db": 3.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 25"
+  },
+  {
+   "event": 743088410,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 2.0,
+   "variants": [
+    {
+     "media": 465189272,
+     "send_db": 2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 22784126,
+     "send_db": 2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 845211718,
+     "send_db": 2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 26"
+  },
+  {
+   "event": 1589543344,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 2.0,
+   "variants": [
+    {
+     "media": 973061194,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 885611842,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 239835928,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": 2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": 2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": 2.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 27"
+  },
+  {
+   "event": 1562116931,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 1.5,
+   "variants": [
+    {
+     "media": 1028195199,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 405385780,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 228370757,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1070902316,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 405385780,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1070902316,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 228370757,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 28"
+  },
+  {
+   "event": 3641555984,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 1.5,
+   "variants": [
+    {
+     "media": 1070902316,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 228370757,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 405385780,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 405385780,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1070902316,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 228370757,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 29"
+  },
+  {
+   "event": 1772471538,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 1.0,
+   "variants": [
+    {
+     "media": 473693281,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 505860148,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 727404944,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 30"
+  },
+  {
+   "event": 1777709201,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": 1.0,
+   "variants": [
+    {
+     "media": 286443289,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 760230721,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 650944604,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 31"
+  },
+  {
+   "event": 1242916786,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -1.0,
+   "variants": [
+    {
+     "media": 216396829,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1058069311,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 32"
+  },
+  {
+   "event": 1684221231,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -1.0,
+   "variants": [
+    {
+     "media": 875944958,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943541013,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 134715114,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 246085588,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 378001753,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 103037497,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1002936685,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 288017846,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1068084695,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 623660075,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 538482507,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 33"
+  },
+  {
+   "event": 2568944298,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -1.0,
+   "variants": [
+    {
+     "media": 411984131,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 457777818,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1035713474,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 171163013,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 278059014,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 945390501,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 34"
+  },
+  {
+   "event": 3115198264,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -3.0,
+   "variants": [
+    {
+     "media": 736160181,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 980545693,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 35"
+  },
+  {
+   "event": 3619129836,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -3.0,
+   "variants": [
+    {
+     "media": 980545693,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 736160181,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 36"
+  },
+  {
+   "event": 1195391706,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -5.0,
+   "variants": [
+    {
+     "media": 974578603,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 664545918,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 561421959,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 692609806,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 230671776,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 426543791,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 37"
+  },
+  {
+   "event": 1582187639,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -5.0,
+   "variants": [
+    {
+     "media": 90696111,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 263304395,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 836034053,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 965595437,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 824143692,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 824393492,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 38"
+  },
+  {
+   "event": 261110165,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -6.0,
+   "variants": [
+    {
+     "media": 980545693,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 736160181,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 62300274,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 489904477,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 76235193,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 39"
+  },
+  {
+   "event": 261636797,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -6.0,
+   "variants": [
+    {
+     "media": 980545693,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 736160181,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 489904477,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 76235193,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 62300274,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 40"
+  },
+  {
+   "event": 1789153879,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -6.0,
+   "variants": [
+    {
+     "media": 736160181,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 980545693,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 41"
+  },
+  {
+   "event": 2437858177,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -6.0,
+   "variants": [
+    {
+     "media": 489904477,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 76235193,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 62300274,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 980545693,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 736160181,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 42"
+  },
+  {
+   "event": 2601580871,
+   "bank": "hit_em_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -6.0,
+   "variants": [
+    {
+     "media": 980545693,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 736160181,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/hit_em_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 43"
+  },
+  {
+   "event": 1584630687,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -7.0,
+   "variants": [
+    {
+     "media": 901632503,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 95116007,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 44"
+  },
+  {
+   "event": 414284784,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -8.0,
+   "variants": [
+    {
+     "media": 315465492,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 721001273,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 206005978,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 45"
+  },
+  {
+   "event": 1227951897,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -8.0,
+   "variants": [
+    {
+     "media": 788046342,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 92455746,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 803278681,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 46"
+  },
+  {
+   "event": 2283027785,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -8.0,
+   "variants": [
+    {
+     "media": 2267520,
+     "send_db": -10.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": -10.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 270841810,
+     "send_db": -10.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 943831722,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 47"
+  },
+  {
+   "event": 4054454906,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -8.0,
+   "variants": [
+    {
+     "media": 646093841,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 48"
+  },
+  {
+   "event": 1992349656,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -8.5,
+   "variants": [
+    {
+     "media": 499214884,
+     "send_db": -8.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 204953758,
+     "send_db": -8.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 395768590,
+     "send_db": -8.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 49"
+  },
+  {
+   "event": 2975101167,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -8.5,
+   "variants": [
+    {
+     "media": 2267520,
+     "send_db": -8.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": -8.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 270841810,
+     "send_db": -8.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 50"
+  },
+  {
+   "event": 1850221557,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -9.0,
+   "variants": [
+    {
+     "media": 722093104,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 155525198,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 821778356,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 821778356,
+     "send_db": -18.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 722093104,
+     "send_db": -18.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 155525198,
+     "send_db": -18.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 51"
+  },
+  {
+   "event": 2302922270,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -9.0,
+   "variants": [
+    {
+     "media": 228370757,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 405385780,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1070902316,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 52"
+  },
+  {
+   "event": 3749003876,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -9.0,
+   "variants": [
+    {
+     "media": 192916882,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 53"
+  },
+  {
+   "event": 1872858683,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -10.0,
+   "variants": [
+    {
+     "media": 669798966,
+     "send_db": -10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 736784043,
+     "send_db": -10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 885406305,
+     "send_db": -10.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 54"
+  },
+  {
+   "event": 3933999665,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -10.5,
+   "variants": [
+    {
+     "media": 593240598,
+     "send_db": -10.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1008413787,
+     "send_db": -10.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 521701475,
+     "send_db": -10.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 55"
+  },
+  {
+   "event": 59336953,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -11.0,
+   "variants": [
+    {
+     "media": 640438037,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 50012261,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 860327185,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 56"
+  },
+  {
+   "event": 3473270548,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -12.0,
+   "variants": [
+    {
+     "media": 621023855,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 577346340,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 924414308,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 57"
+  },
+  {
+   "event": 628326858,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -13.5,
+   "variants": [
+    {
+     "media": 926597189,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 827837302,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 376396026,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 58"
+  },
+  {
+   "event": 3239178283,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -13.5,
+   "variants": [
+    {
+     "media": 943831722,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 225982234,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1028195199,
+     "send_db": -26.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 405385780,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 1070902316,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 228370757,
+     "send_db": -13.5,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 59"
+  },
+  {
+   "event": 35604821,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -20.0,
+   "variants": [
+    {
+     "media": 270841810,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 262945220,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 2267520,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 344356807,
+     "send_db": -20.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 308637453,
+     "send_db": -20.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 214160124,
+     "send_db": -20.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 60"
+  },
+  {
+   "event": 3612414615,
+   "bank": "hit_cmn",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\ubca0\uae30 \uc811\ucd09",
+   "max_send_db": -22.0,
+   "variants": [
+    {
+     "media": 543438374,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 41621366,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 996122078,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\ubca0\uae30 \uc811\ucd09 61"
+  },
+  {
+   "event": 986179995,
+   "bank": "pl_cmn_haptics",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 964959973,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_haptics.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615 01"
+  },
+  {
+   "event": 3437552762,
+   "bank": "pl_cmn_haptics",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 511516927,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_haptics.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615 02"
+  },
+  {
+   "event": 1102909873,
+   "bank": "pl_cmn_haptics",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615",
+   "max_send_db": -1.0,
+   "variants": [
+    {
+     "media": 833955899,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_haptics.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615 03"
+  },
+  {
+   "event": 1372651514,
+   "bank": "pl_cmn_haptics",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615",
+   "max_send_db": -5.0,
+   "variants": [
+    {
+     "media": 607738034,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_haptics.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615 04"
+  },
+  {
+   "event": 3216246043,
+   "bank": "pl_cmn_haptics",
+   "shared": true,
+   "ui": false,
+   "source": "any",
+   "category": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615",
+   "max_send_db": -12.0,
+   "variants": [
+    {
+     "media": 229182543,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_haptics.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc804\uc6a9 \ud585\ud2f1 \ud30c\ud615 05"
+  },
+  {
+   "event": 25197241,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 01"
+  },
+  {
+   "event": 33472844,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 02"
+  },
+  {
+   "event": 64555549,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 03"
+  },
+  {
+   "event": 108711301,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 04"
+  },
+  {
+   "event": 181292620,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 05"
+  },
+  {
+   "event": 230820621,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 06"
+  },
+  {
+   "event": 604281285,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 07"
+  },
+  {
+   "event": 827015507,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 08"
+  },
+  {
+   "event": 943778132,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 09"
+  },
+  {
+   "event": 1013076856,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 10"
+  },
+  {
+   "event": 1113315846,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 11"
+  },
+  {
+   "event": 1299650855,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 12"
+  },
+  {
+   "event": 1435618718,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 48433558,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 13"
+  },
+  {
+   "event": 1487473573,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 14"
+  },
+  {
+   "event": 1509725161,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 15"
+  },
+  {
+   "event": 1560538058,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 16"
+  },
+  {
+   "event": 1717663060,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 17"
+  },
+  {
+   "event": 1724635610,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 18"
+  },
+  {
+   "event": 1814478937,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 19"
+  },
+  {
+   "event": 1905346935,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 20"
+  },
+  {
+   "event": 1909432758,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 21"
+  },
+  {
+   "event": 2092846542,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 48433558,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 22"
+  },
+  {
+   "event": 2105202075,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 23"
+  },
+  {
+   "event": 2167006907,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 24"
+  },
+  {
+   "event": 2425418591,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 25"
+  },
+  {
+   "event": 2445424566,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 26"
+  },
+  {
+   "event": 2733907762,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 48433558,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 27"
+  },
+  {
+   "event": 2824882282,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 28"
+  },
+  {
+   "event": 2826279171,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 29"
+  },
+  {
+   "event": 2960365651,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 30"
+  },
+  {
+   "event": 2971479307,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 31"
+  },
+  {
+   "event": 2979689078,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 32"
+  },
+  {
+   "event": 3256220830,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 33"
+  },
+  {
+   "event": 3265828280,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 34"
+  },
+  {
+   "event": 3304027876,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 35"
+  },
+  {
+   "event": 3574161018,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 36"
+  },
+  {
+   "event": 3697006715,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 37"
+  },
+  {
+   "event": 3773500029,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 810486093,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 38"
+  },
+  {
+   "event": 3790982784,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 39"
+  },
+  {
+   "event": 3898507670,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 40"
+  },
+  {
+   "event": 3956004347,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 41"
+  },
+  {
+   "event": 4084966559,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 42"
+  },
+  {
+   "event": 4277687504,
+   "bank": "gui_cmn",
+   "shared": true,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI 43"
+  },
+  {
+   "event": 1051991929,
+   "bank": "soul_pl",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud63c \ud761\uc218",
+   "max_send_db": -1.5,
+   "variants": [
+    {
+     "media": 862943758,
+     "send_db": -1.5,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    },
+    {
+     "media": 420443013,
+     "send_db": -1.5,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    },
+    {
+     "media": 452604088,
+     "send_db": -1.5,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud63c \ud761\uc218 01"
+  },
+  {
+   "event": 1051991928,
+   "bank": "soul_pl",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud63c \ud761\uc218",
+   "max_send_db": -6.0,
+   "variants": [
+    {
+     "media": 530173738,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    },
+    {
+     "media": 471266425,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    },
+    {
+     "media": 842542354,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud63c \ud761\uc218 02"
+  },
+  {
+   "event": 1739284489,
+   "bank": "soul_pl",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud63c \ud761\uc218",
+   "max_send_db": -13.0,
+   "variants": [
+    {
+     "media": 786531353,
+     "send_db": -13.0,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    },
+    {
+     "media": 418862432,
+     "send_db": -13.0,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    },
+    {
+     "media": 453517835,
+     "send_db": -13.0,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    },
+    {
+     "media": 707611829,
+     "send_db": -13.0,
+     "bank": "natives/stm/sound/wwise/soul_pl.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud63c \ud761\uc218 03"
+  },
+  {
+   "event": 3368859482,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": 5.0,
+   "variants": [
+    {
+     "media": 720127051,
+     "send_db": 5.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 01"
+  },
+  {
+   "event": 3740859873,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": 3.0,
+   "variants": [
+    {
+     "media": 113436312,
+     "send_db": 3.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 02"
+  },
+  {
+   "event": 3842592321,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": 3.0,
+   "variants": [
+    {
+     "media": 635787097,
+     "send_db": 3.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 03"
+  },
+  {
+   "event": 2386634539,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": 2.0,
+   "variants": [
+    {
+     "media": 854108059,
+     "send_db": 2.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 04"
+  },
+  {
+   "event": 2083677792,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": 1.0,
+   "variants": [
+    {
+     "media": 929258301,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 05"
+  },
+  {
+   "event": 3363745434,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": 0.0,
+   "variants": [
+    {
+     "media": 918190970,
+     "send_db": 0.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 1070272745,
+     "send_db": 0.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 06"
+  },
+  {
+   "event": 2810835874,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -1.0,
+   "variants": [
+    {
+     "media": 622045393,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 257228789,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 72727424,
+     "send_db": -2.5,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 107196166,
+     "send_db": -2.5,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 07"
+  },
+  {
+   "event": 441408018,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -1.5,
+   "variants": [
+    {
+     "media": 929728835,
+     "send_db": -1.5,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 08"
+  },
+  {
+   "event": 3546961627,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -2.0,
+   "variants": [
+    {
+     "media": 788451857,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 09"
+  },
+  {
+   "event": 3651197012,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -2.0,
+   "variants": [
+    {
+     "media": 753198563,
+     "send_db": -2.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 10"
+  },
+  {
+   "event": 441408019,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -3.0,
+   "variants": [
+    {
+     "media": 81024277,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 11"
+  },
+  {
+   "event": 696360881,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -3.0,
+   "variants": [
+    {
+     "media": 625835853,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 12"
+  },
+  {
+   "event": 1323705420,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -3.0,
+   "variants": [
+    {
+     "media": 494944478,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 206846620,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 13"
+  },
+  {
+   "event": 4150635106,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -3.0,
+   "variants": [
+    {
+     "media": 377971884,
+     "send_db": -3.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 14"
+  },
+  {
+   "event": 2616307833,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -4.5,
+   "variants": [
+    {
+     "media": 48242984,
+     "send_db": -4.5,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 15"
+  },
+  {
+   "event": 3328736449,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -5.0,
+   "variants": [
+    {
+     "media": 959746011,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 400707745,
+     "send_db": -5.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 16"
+  },
+  {
+   "event": 2150084789,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -6.0,
+   "variants": [
+    {
+     "media": 780384094,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 858664914,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 664977983,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 17"
+  },
+  {
+   "event": 622892151,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -7.0,
+   "variants": [
+    {
+     "media": 929258301,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 18"
+  },
+  {
+   "event": 1644806793,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -7.0,
+   "variants": [
+    {
+     "media": 883986184,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 193857152,
+     "send_db": -7.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 19"
+  },
+  {
+   "event": 579561040,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -7.5,
+   "variants": [
+    {
+     "media": 811839091,
+     "send_db": -7.5,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 309791374,
+     "send_db": -7.5,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 20"
+  },
+  {
+   "event": 2652418037,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -8.0,
+   "variants": [
+    {
+     "media": 45794481,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 904781778,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 878468669,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 21"
+  },
+  {
+   "event": 2637697881,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -9.0,
+   "variants": [
+    {
+     "media": 366660859,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 44198847,
+     "send_db": -9.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 22"
+  },
+  {
+   "event": 4293561291,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -10.0,
+   "variants": [
+    {
+     "media": 65989484,
+     "send_db": -10.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 570137103,
+     "send_db": -10.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 23"
+  },
+  {
+   "event": 1129825214,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -11.0,
+   "variants": [
+    {
+     "media": 177441046,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 919605725,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 24"
+  },
+  {
+   "event": 3893207261,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -11.0,
+   "variants": [
+    {
+     "media": 642984721,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 25"
+  },
+  {
+   "event": 801193579,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -12.0,
+   "variants": [
+    {
+     "media": 1071505135,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 906908795,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 26"
+  },
+  {
+   "event": 3019698836,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -12.0,
+   "variants": [
+    {
+     "media": 731810912,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 1066903871,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 27"
+  },
+  {
+   "event": 3429863223,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -12.0,
+   "variants": [
+    {
+     "media": 756369568,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 572395830,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 130620097,
+     "send_db": -12.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 28"
+  },
+  {
+   "event": 3959730000,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -15.0,
+   "variants": [
+    {
+     "media": 338045959,
+     "send_db": -15.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 736189257,
+     "send_db": -15.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 29"
+  },
+  {
+   "event": 2439468254,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -17.0,
+   "variants": [
+    {
+     "media": 922734087,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 707332262,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 730142366,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 30"
+  },
+  {
+   "event": 3119196566,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -17.0,
+   "variants": [
+    {
+     "media": 495495408,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 283689777,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 819525067,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 1035387643,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 75387375,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 261805423,
+     "send_db": -17.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 31"
+  },
+  {
+   "event": 1298509953,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -18.0,
+   "variants": [
+    {
+     "media": 467593361,
+     "send_db": -18.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 77410109,
+     "send_db": -18.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 882888709,
+     "send_db": -18.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 32"
+  },
+  {
+   "event": 3299516590,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -19.0,
+   "variants": [
+    {
+     "media": 858664914,
+     "send_db": -19.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 780384094,
+     "send_db": -19.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 664977983,
+     "send_db": -19.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 33"
+  },
+  {
+   "event": 1376938921,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -21.0,
+   "variants": [
+    {
+     "media": 737706617,
+     "send_db": -21.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 700358946,
+     "send_db": -21.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 173535335,
+     "send_db": -21.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 34"
+  },
+  {
+   "event": 1166194155,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -22.0,
+   "variants": [
+    {
+     "media": 265043824,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 371976594,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 249268825,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 738803988,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 603600661,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 760181949,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 16797743,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 276558786,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 948521886,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 686561122,
+     "send_db": -22.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 35"
+  },
+  {
+   "event": 403320724,
+   "bank": "pl_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac)",
+   "max_send_db": -25.0,
+   "variants": [
+    {
+     "media": 756369568,
+     "send_db": -25.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 130620097,
+     "send_db": -25.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    },
+    {
+     "media": 572395830,
+     "send_db": -25.0,
+     "bank": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ud6a8\uacfc (\uae30\uc5fc\u00b7\uc2a4\ud0ac) 36"
+  },
+  {
+   "event": 798440886,
+   "bank": "pl000",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791",
+   "max_send_db": 3.0,
+   "variants": [
+    {
+     "media": 31555865,
+     "send_db": 3.0,
+     "bank": "natives/stm/sound/wwise/pl000.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791 01"
+  },
+  {
+   "event": 1719138212,
+   "bank": "pl000_shell",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791",
+   "max_send_db": 1.5,
+   "variants": [
+    {
+     "media": 320111134,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 654163145,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 483864864,
+     "send_db": 1.5,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 739111965,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 49447050,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 884613351,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791 02"
+  },
+  {
+   "event": 405862114,
+   "bank": "pl000",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791",
+   "max_send_db": 1.0,
+   "variants": [
+    {
+     "media": 887413770,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/pl000.sbnk.1.x64"
+    },
+    {
+     "media": 610187145,
+     "send_db": 1.0,
+     "bank": "natives/stm/sound/wwise/pl000.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791 03"
+  },
+  {
+   "event": 351031281,
+   "bank": "pl000",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791",
+   "max_send_db": 0.0,
+   "variants": [
+    {
+     "media": 1050612527,
+     "send_db": 0.0,
+     "bank": "natives/stm/sound/wwise/pl000.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791 04"
+  },
+  {
+   "event": 1814249564,
+   "bank": "pl000",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791",
+   "max_send_db": 0.0,
+   "variants": [
+    {
+     "media": 159577584,
+     "send_db": 0.0,
+     "bank": "natives/stm/sound/wwise/pl000.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791 05"
+  },
+  {
+   "event": 1031460928,
+   "bank": "pl000_shell",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791",
+   "max_send_db": -1.0,
+   "variants": [
+    {
+     "media": 818325779,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 438784991,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 583276217,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 995690170,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 290757152,
+     "send_db": -1.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 879679681,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 700551416,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 104790135,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 996914352,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    },
+    {
+     "media": 753396774,
+     "send_db": -6.0,
+     "bank": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64"
+    }
+   ],
+   "name": "\ud50c\ub808\uc774\uc5b4 \ub3d9\uc791 06"
+  },
+  {
+   "event": 1486051314,
+   "bank": "item_cmn",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\uc544\uc774\ud15c",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 506047618,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/item_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc544\uc774\ud15c 01"
+  },
+  {
+   "event": 1605132389,
+   "bank": "item_cmn",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\uc544\uc774\ud15c",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 506047618,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/item_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc544\uc774\ud15c 02"
+  },
+  {
+   "event": 3719010247,
+   "bank": "item_cmn",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\uc544\uc774\ud15c",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 506047618,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/item_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc544\uc774\ud15c 03"
+  },
+  {
+   "event": 2622357192,
+   "bank": "em304_00",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\uc801 \ud6a8\uacfc",
+   "max_send_db": -8.0,
+   "variants": [
+    {
+     "media": 577259631,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 291679780,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 979457026,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 377019784,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 684717541,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 892046080,
+     "send_db": -11.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 196206546,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 515969769,
+     "send_db": -8.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    },
+    {
+     "media": 59481586,
+     "send_db": -14.0,
+     "bank": "natives/stm/sound/wwise/em304_00.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc801 \ud6a8\uacfc 01"
+  },
+  {
+   "event": 2352455980,
+   "bank": "em_cmn_efx",
+   "shared": false,
+   "ui": false,
+   "source": "any",
+   "category": "\uc801 \ud6a8\uacfc",
+   "max_send_db": -13.0,
+   "variants": [
+    {
+     "media": 971650980,
+     "send_db": -13.0,
+     "bank": "natives/stm/sound/wwise/em_cmn_efx.sbnk.1.x64"
+    }
+   ],
+   "name": "\uc801 \ud6a8\uacfc 02"
+  },
+  {
+   "event": 714016191,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 01"
+  },
+  {
+   "event": 974125791,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 02"
+  },
+  {
+   "event": 1479973157,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 48433558,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 03"
+  },
+  {
+   "event": 1584504826,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 48433558,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 04"
+  },
+  {
+   "event": 1851950041,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 05"
+  },
+  {
+   "event": 2455361121,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 06"
+  },
+  {
+   "event": 2574520610,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 07"
+  },
+  {
+   "event": 2679977134,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 08"
+  },
+  {
+   "event": 2945004061,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 09"
+  },
+  {
+   "event": 3654915235,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 10"
+  },
+  {
+   "event": 4045436332,
+   "bank": "gui_cmn",
+   "shared": false,
+   "ui": true,
+   "source": "GUI",
+   "category": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9)",
+   "max_send_db": 0,
+   "variants": [
+    {
+     "media": 357152644,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    },
+    {
+     "media": 420797636,
+     "send_db": 0,
+     "bank": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64"
+    }
+   ],
+   "name": "\uba54\ub274\u00b7UI (PS5 \uc804\uc6a9) 11"
+  }
+ ]
+}

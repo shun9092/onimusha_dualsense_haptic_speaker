@@ -10,10 +10,6 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        flavor: [standard, lite]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-dotnet@v4
@@ -25,16 +21,14 @@ jobs:
       - name: Build
         shell: pwsh
         run: |
-          $lite = '${{ matrix.flavor }}' -eq 'lite'
-          ./tools/Build.ps1 -Lite:$lite
+          ./tools/Build.ps1
       - name: Isolated installer and recovery checks
         shell: pwsh
         run: |
-          $lite = '${{ matrix.flavor }}' -eq 'lite'
-          ./tools/Test.ps1 -Lite:$lite
+          ./tools/Test.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: onimusha-${{ matrix.flavor }}
+          name: onimusha-standard
           path: dist/*
           if-no-files-found: error
           retention-days: 14
@@ -59,7 +53,7 @@ jobs:
         run: |
           notes="docs/releases/${RELEASE_TAG}.md"
           if [ -f "$notes" ]; then
-            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱·스피커 ${RELEASE_TAG}" --notes-file "$notes"
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "Onimusha Haptics & Speaker ${RELEASE_TAG}" --notes-file "$notes"
           else
-            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱·스피커 ${RELEASE_TAG}" --generate-notes
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "Onimusha Haptics & Speaker ${RELEASE_TAG}" --generate-notes
           fi

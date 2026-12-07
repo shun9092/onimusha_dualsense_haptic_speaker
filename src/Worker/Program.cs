@@ -25,6 +25,10 @@ static class Program
                 case "assets-game-check": return AutoAssets.CheckGame(args);
                 case "assets-native-prepare": return AutoAssets.PrepareNative(args);
                 case "assets-speaker-prepare": return SpeakerBanks.Prepare(args);
+                case "assets-ps5-prepare": return Ps5Haptics.Prepare(args);
+                case "ps5-haptics-check": return Ps5Haptics.Check();
+                case "haptic-choice-preview": return HapticChoicePreview.Run(args);
+                case "ps5-haptics-coverage": return Ps5Haptics.Coverage(args[1],args[2]);
                 case "speaker-bank-check": return SpeakerBanks.Check();
                 case "outside-launch-check": return OutsideLaunch.Check();
                 case "outside-launch-fixture": return OutsideLaunch.Fixture(args);
@@ -58,6 +62,7 @@ static class Program
                 case "prototype-calibrate": return DefenseCalibration.Run();
                 case "native-haptics-check": return OriginalHaptics.Validate();
                 case "native-haptics-preview": return OriginalHaptics.Preview();
+                case "haptic-ab": return HapticAb.Run(args);
                 case "setup": Setup.Run(args); return 0;
                 case "uninstall": Setup.Uninstall(); return 0;
                 case "run": return Bridge.Run(args);
