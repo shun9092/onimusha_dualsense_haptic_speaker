@@ -21,9 +21,9 @@ Windows x64, 지원하는 PC 게임 자료 버전, 게임에 호환되는 REFram
 | `<게임>/reframework/Onimusha-Haptics-Assets/data/waves` | 신규 준비한 재생용 PCM 캐시 | 재셋업 전까지 재생 불가 |
 | `<게임>/reframework/Onimusha-Haptics-Assets/data/native` | 로컬 PC 게임에서 준비한 추가 햅틱 | 재셋업 필요 |
 | `<게임>/reframework/plugins/OnimushaEngineSpeaker.dll` | 게임 엔진 스피커 버스를 USB 듀얼센스 스피커로 연결 | 스피커 출력 중지 |
-| `<게임>/natives/stm/sound/wwise/*.sbnk.1.x64*` (15개) | 스피커 믹서 음량을 PS5 값으로 고친 사운드 은행 사본 | 스피커 소리 무음 (원본 PAK로 동작) |
+| `<게임>/natives/stm/sound/wwise/*.sbnk.1.x64*` (15개) | 스피커 믹서 음량을 PS5 값으로 고친 사운드 뱅크 사본 | 스피커 소리 무음 (원본 PAK로 동작) |
 | `<게임>/re2_fw_config.txt`의 `LooseFileLoader_Enabled` | 위 사본을 읽도록 켬. 끄기·제거 시 원래 값 복원 | 스피커 소리 무음 |
-| `<게임>/reframework/Onimusha-Haptics-Assets/data/speaker_banks` | 설치 시 준비한 스피커 은행 사본 (켜기용 보관) | 재설치 시 다시 준비 |
+| `<게임>/reframework/Onimusha-Haptics-Assets/data/speaker_banks` | 설치 시 준비한 스피커 뱅크 사본 (켜기용 보관) | 재설치 시 다시 준비 |
 | `%LOCALAPPDATA%/OnimushaHaptics/setup.log` | 설치 기록 | 문제 분석 기록 소실 |
 | `%LOCALAPPDATA%/OnimushaHaptics/settings.json` | 마지막 게임 폴더 선택 | 다음 실행 때 다시 탐색 |
 | `%LOCALAPPDATA%/OnimushaHaptics/packages` | 설치용으로 푼 실행 자료 | 설치 성공 후 자동 정리, 필요하면 재생성 |
