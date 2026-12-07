@@ -59,7 +59,7 @@ jobs:
         run: |
           notes="docs/releases/${RELEASE_TAG}.md"
           if [ -f "$notes" ]; then
-            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱 ${RELEASE_TAG}" --notes-file "$notes"
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱·스피커 ${RELEASE_TAG}" --notes-file "$notes"
           else
-            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱 ${RELEASE_TAG}" --generate-notes
+            gh release create "$RELEASE_TAG" dist/* --verify-tag --title "귀무자 햅틱·스피커 ${RELEASE_TAG}" --generate-notes
           fi

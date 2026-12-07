@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO.Compression;
 using System.Reflection;
 using System.Security.Cryptography;
@@ -10,7 +10,7 @@ namespace OnimushaManager;
 
 static class Backend
 {
- internal const string Version="3.20.0";
+ internal const string Version="3.23.1";
  internal static string Store=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OnimushaHaptics");
  internal static string LogPath=>Path.Combine(Store,"setup.log");
  static readonly object logLock=new();
@@ -18,8 +18,12 @@ static class Backend
  internal static string Runtime(string game)=>Path.Combine(game,"reframework/Onimusha-Haptics-Auto");
  internal static bool IsGame(string? p)=>p!=null&&File.Exists(Path.Combine(p,"OnimushaWotS.exe"));
  internal static bool GameRunning(){foreach(var p in Process.GetProcessesByName("OnimushaWotS")){p.Dispose();return true;}return false;}
- internal static bool Installed(string? game)=>game!=null&&File.Exists(Path.Combine(Runtime(game),"automation-install.json"))&&File.Exists(Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.dll"));
- internal static bool NeedsSetup(string? game){if(!Installed(game))return true;try{string runtime=Runtime(game!);var record=Read(Path.Combine(runtime,"automation-install.json"));var config=Read(Path.Combine(runtime,"config.json"));return record["version"]?.ToString()!=Version||!File.Exists(Path.Combine(runtime,"bin/OnimushaDualSense.exe"))||!File.Exists(Path.Combine(config["original_mod"]!.ToString(),"data/waves/index.json"));}catch{return true;}}
+ internal static bool Installed(string? game)=>game!=null&&File.Exists(Path.Combine(Runtime(game),"automation-install.json"))&&(!Enabled(game)||File.Exists(Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.dll")));
+ internal static bool Enabled(string? game){try{return game==null||Read(Path.Combine(Runtime(game),"automation-install.json"))["enabled"]?.GetValue<bool>()!=false;}catch(Exception e)when(e is IOException or System.Text.Json.JsonException or InvalidOperationException){return true;}}
+ internal const string SpeakerPlugin="OnimushaEngineSpeaker.dll";
+ internal static string BankDir(string game)=>Path.Combine(game,"natives/stm/sound/wwise");
+ internal static string FwConfig(string game)=>Path.Combine(game,"re2_fw_config.txt");
+ internal static bool NeedsSetup(string? game){if(!Installed(game))return true;if(!Enabled(game))return false;try{string runtime=Runtime(game!);var record=Read(Path.Combine(runtime,"automation-install.json"));var config=Read(Path.Combine(runtime,"config.json"));return record["version"]?.ToString()!=Version||!File.Exists(Path.Combine(runtime,"bin/OnimushaDualSense.exe"))||!File.Exists(Path.Combine(config["original_mod"]!.ToString(),"data/waves/index.json"));}catch{return true;}}
  internal static void Remember(string game)=>Atomic(Path.Combine(Store,"settings.json"),new JsonObject{["game"]=game});
  internal static string? Discover(string? supplied)
  {
@@ -94,7 +98,10 @@ static class Backend
    if(!NativeReady(native)&&Run(Path.Combine(package,"bin/OnimushaDualSense.exe"),["assets-native-prepare","--game",game,"--root",native],report)!=0)throw new InvalidDataException("추가 햅틱 자료 준비에 실패했습니다.");
    if(!NativeReady(native))throw new InvalidDataException("추가 햅틱 자료 검사에 실패했습니다.");
   }
-  Closed();InstallReady(game,package,cache,report,native);Remember(game);
+  string speaker=Path.Combine(game,"reframework/Onimusha-Haptics-Assets");
+  if(!SpeakerReady(speaker)&&Run(Path.Combine(package,"bin/OnimushaDualSense.exe"),["assets-speaker-prepare","--game",game,"--root",speaker],report)!=0)throw new InvalidDataException("듀얼센스 스피커 자료 준비에 실패했습니다.");
+  if(!SpeakerReady(speaker))throw new InvalidDataException("듀얼센스 스피커 자료 검사에 실패했습니다.");
+  Closed();InstallReady(game,package,cache,report,native,speaker);Remember(game);
   // Only our generated intermediates are removed. PCM playback files stay unchanged.
   string owned=Path.Combine(game,"reframework/Onimusha-Haptics-Assets");
   foreach(string rel in new[]{"data/sources","data/tools"})try{DeleteOwnedTree(owned,rel);}catch(Exception e){Log("Optional intermediate cleanup skipped: "+e.Message);}
@@ -122,25 +129,31 @@ static class Backend
   }
   Directory.Delete(target);return removed;
  }
- internal static void InstallReady(string game,string package,string cache,Action<string> report,string? nativeRoot=null)
+ internal static void InstallReady(string game,string package,string cache,Action<string> report,string? nativeRoot=null,string? speakerRoot=null)
  {
   string runtime=Runtime(game);Directory.CreateDirectory(runtime);Directory.CreateDirectory(Path.Combine(game,"reframework/data"));string recordPath=Path.Combine(runtime,"automation-install.json");var previous=File.Exists(recordPath)?Read(recordPath):null;
   var baseline=Read(Path.Combine(package,"native/installed-baselines.json"));var resources=new List<(string Source,string Target)>();
   foreach(string leaf in new[]{"onimusha_direction_probe.lua","onimusha_dualsense_bridge.lua","onimusha_haptics_automation.lua"})resources.Add((Path.Combine(package,"probe",leaf),Path.Combine(game,"reframework/autorun",leaf)));
   resources.Add((Path.Combine(package,"native/OnimushaHapticsLoader.dll"),Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.dll")));
+  bool withSpeaker=speakerRoot!=null&&File.Exists(Path.Combine(package,"native",SpeakerPlugin));
+  if(withSpeaker)resources.Add((Path.Combine(package,"native",SpeakerPlugin),Path.Combine(game,"reframework/plugins",SpeakerPlugin)));
+  var banks=new List<(string Source,string Target,string Sha)>();
+  if(withSpeaker)foreach(var b in Read(Path.Combine(speakerRoot!,"data/speaker_banks.json"))["banks"]!.AsArray()){string name=Path.GetFileName(b!["name"]!.ToString());banks.Add((Path.Combine(speakerRoot!,"data/speaker_banks",name),Under(BankDir(game),name),b["sha256"]!.ToString()));}
+  foreach(var b in banks)if(File.Exists(b.Target)&&!Hash(b.Target).Equals(b.Sha,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("같은 이름의 다른 사운드 파일은 덮어쓰지 않습니다: "+b.Target);
   foreach(var r in resources)if(File.Exists(r.Target)){
    string actual=Hash(r.Target);var old=previous?["resources"]?.AsArray().FirstOrDefault(x=>x?["target"]?.ToString().Equals(r.Target,StringComparison.OrdinalIgnoreCase)==true);
    if(actual!=Hash(r.Source)&&!string.Equals(actual,baseline[Path.GetFileName(r.Target)]?.ToString(),StringComparison.OrdinalIgnoreCase)&&!string.Equals(actual,old?["sha256"]?.ToString(),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("다른 버전에서 수정된 파일은 덮어쓰지 않습니다: "+r.Target);
   }
   string rollback=Path.Combine(runtime,"setup-rollback-"+Guid.NewGuid().ToString("N"));var changes=new List<(string Target,string? Backup)>();
   void Put(string source,string target){if(File.Exists(target)&&Hash(source)==Hash(target))return;Directory.CreateDirectory(Path.GetDirectoryName(target)!);string? backup=null;if(File.Exists(target)){Directory.CreateDirectory(rollback);backup=Path.Combine(rollback,changes.Count.ToString());File.Copy(target,backup);}changes.Add((target,backup));File.Copy(source,target,true);}
-  var config=Read(Path.Combine(package,"config.json"));string cfg=Path.Combine(runtime,"config.json");if(File.Exists(cfg))foreach(var item in Read(cfg).AsObject())config[item.Key]=item.Value?.DeepClone();config["game"]=game;config["auto_launch_game"]=false;config["original_mod"]=cache;
+  var config=Read(Path.Combine(package,"config.json"));string cfg=Path.Combine(runtime,"config.json");if(File.Exists(cfg))foreach(var item in Read(cfg).AsObject())config[item.Key]=item.Value?.DeepClone();config["game"]=game;config["auto_launch_game"]=false;config["original_mod"]=cache;bool hadSpeaker=(previous?["speaker_banks"]?.AsArray().Count??0)>0;if(withSpeaker&&!hadSpeaker)config["engine_speaker"]=true;else config["engine_speaker"]??=withSpeaker;config["engine_speaker_volume"]??=50;if(!withSpeaker)config["engine_speaker"]=false;
   string stagedCfg=Path.Combine(package,"manager-config.tmp.json");Atomic(stagedCfg,config);
   try{
    report("설치 중… 기존 설정과 원본 백업을 보존합니다.");
    foreach(var file in Read(Path.Combine(package,"payload-manifest.json"))["files"]!.AsArray()){
-    string rel=file!["path"]!.ToString();if(rel.StartsWith("bin/")||rel.StartsWith("data/")||rel.StartsWith("native/")||rel=="LICENSE"||rel=="THIRD_PARTY_NOTICES.txt")Put(Under(package,rel),Under(runtime,rel));
+    string rel=file!["path"]!.ToString();if(rel.StartsWith("bin/")||rel.StartsWith("data/")||rel.StartsWith("native/")||rel.StartsWith("probe/")||rel=="LICENSE"||rel=="THIRD_PARTY_NOTICES.txt")Put(Under(package,rel),Under(runtime,rel));
    }
+   Put(Path.Combine(package,"payload-manifest.json"),Path.Combine(runtime,"payload-manifest.json"));
    // Freshly extracted triggers and authored media take precedence over bundled defaults.
    Put(Path.Combine(cache,"data/trigger_profiles.json"),Path.Combine(runtime,"data/trigger_profiles.json"));
    string native=nativeRoot??cache;
@@ -148,29 +161,63 @@ static class Backend
    Put(stagedCfg,cfg);var rows=new JsonArray();
    foreach(var r in resources){
     var old=previous?["resources"]?.AsArray().FirstOrDefault(x=>x?["target"]?.ToString().Equals(r.Target,StringComparison.OrdinalIgnoreCase)==true);
-    bool original=old?["original_existed"]?.GetValue<bool>()??File.Exists(r.Target);string backup=Path.Combine(runtime,"backup",Path.GetFileName(r.Target));
+    bool original=old?["original_existed"]?.GetValue<bool>()??(File.Exists(r.Target)&&!(Path.GetFileName(r.Target)==SpeakerPlugin&&Hash(r.Target)==Hash(r.Source)));string backup=Path.Combine(runtime,"backup",Path.GetFileName(r.Target));
     if(original&&!File.Exists(backup)){Directory.CreateDirectory(Path.GetDirectoryName(backup)!);File.Copy(r.Target,backup);}
     Put(r.Source,r.Target);rows.Add(new JsonObject{["target"]=r.Target,["backup"]=backup,["original_existed"]=original,["sha256"]=Hash(r.Target)});
    }
+   if(withSpeaker)Put(Path.Combine(speakerRoot!,"data/speaker_banks.json"),Path.Combine(runtime,"data/speaker_banks.json"));
+   var bankRows=new JsonArray();
+   foreach(var b in banks){string keep=Under(runtime,"data/speaker_banks/"+Path.GetFileName(b.Target));Put(b.Source,keep);Put(keep,b.Target);if(!Hash(b.Target).Equals(b.Sha,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("스피커 자료 복사 검사 실패");bankRows.Add(new JsonObject{["target"]=b.Target,["sha256"]=b.Sha});}
+   string? loose=previous?["loose_file_loader_previous"]?.ToString();
+   if(banks.Count>0){string fw=FwConfig(game);string? before=File.Exists(fw)?File.ReadAllText(fw):null;var found=before==null?null:LooseLine.Match(before);loose??=before==null?"no_file":found!.Success?found.Groups[1].Value:"missing";string after=SetLoose(before,true);if(after!=before){string staged=Path.Combine(package,"manager-fw.tmp.txt");File.WriteAllText(staged,after,new UTF8Encoding(false));Put(staged,fw);}}
    string ini=Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.ini"),stagedIni=Path.Combine(package,"manager-loader.tmp.ini");
    File.WriteAllText(stagedIni,"[OnimushaHaptics]\r\nRuntime="+runtime+"\r\nDotnet="+Path.Combine(runtime,"bin/OnimushaDualSense.exe")+"\r\nHostMode=apphost\r\nDisabled=0\r\n",Encoding.Unicode);Put(stagedIni,ini);
-   string rec=Path.Combine(package,"manager-record.tmp.json");Atomic(rec,new JsonObject{["version"]=Version,["game"]=game,["runtime"]=runtime,["ini"]=ini,["resources"]=rows,["installed_at"]=DateTimeOffset.UtcNow.ToString("o"),["asset_cache"]=cache});Put(rec,recordPath);Log("Installation committed: "+game);
+   string rec=Path.Combine(package,"manager-record.tmp.json");Atomic(rec,new JsonObject{["version"]=Version,["game"]=game,["runtime"]=runtime,["ini"]=ini,["resources"]=rows,["installed_at"]=DateTimeOffset.UtcNow.ToString("o"),["asset_cache"]=cache,["enabled"]=true,["speaker_banks"]=bankRows,["loose_file_loader_previous"]=loose});Put(rec,recordPath);Log("Installation committed: "+game);
   }catch{foreach(var c in changes.AsEnumerable().Reverse()){if(c.Backup!=null)File.Copy(c.Backup,c.Target,true);else if(File.Exists(c.Target))File.Delete(c.Target);}throw;}
   // Rollback files are only our own transaction backups; keep failures for diagnostics.
   if(Directory.Exists(rollback))foreach(string f in Directory.GetFiles(rollback))File.Delete(f);
   if(Directory.Exists(rollback))Directory.Delete(rollback);
  }
- internal static void Uninstall(string game)
+ internal static void Uninstall(string game)=>Remove(game,false);
+ internal static void Disable(string game)=>Remove(game,true);
+ internal static void Enable(string game,Action<string> report)
+ {
+  Closed();string runtime=Runtime(game);var record=Read(Path.Combine(runtime,"automation-install.json"));if(record["enabled"]?.GetValue<bool>()!=false)return;
+  string cache=record["asset_cache"]!.ToString();bool speaker=SpeakerReady(runtime);
+  InstallReady(game,runtime,cache,report,Directory.Exists(Path.Combine(runtime,"data/native"))?runtime:cache,speaker?runtime:null);foreach(string f in Directory.GetFiles(runtime,"manager-*.tmp.*"))File.Delete(f);
+ }
+ static readonly Regex LooseLine=new(@"(?m)^LooseFileLoader_Enabled=(true|false)[ \t]*(?=\r?$)");
+ internal static string SetLoose(string? text,bool on)
+ {
+  string line="LooseFileLoader_Enabled="+(on?"true":"false");
+  if(text==null)return line+"\n";
+  var r=new Regex(@"(?m)^LooseFileLoader_Enabled=(true|false)[ \t]*(?=\r?$)");
+  return r.IsMatch(text)?r.Replace(text,line,1):text+(text.Length==0||text.EndsWith('\n')?"":"\n")+line+"\n";
+ }
+ internal static bool SpeakerReady(string root)
+ {
+  try{var rows=Read(Path.Combine(root,"data/speaker_banks.json"))["banks"]!.AsArray();if(rows.Count==0)return false;foreach(var r in rows)if(Hash(Path.Combine(root,"data/speaker_banks",Path.GetFileName(r!["name"]!.ToString())))!=r["sha256"]!.ToString())return false;return true;}
+  catch(Exception e)when(e is IOException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException){return false;}
+ }
+ static void Remove(string game,bool keep)
  {
   Closed();string runtime=Runtime(game),recordPath=Path.Combine(runtime,"automation-install.json");var record=Read(recordPath);
+  if(record["enabled"]?.GetValue<bool>()==false){if(!keep){File.Move(recordPath,recordPath+".removed",true);Log("Uninstalled (was off): "+game);}return;}
+  var allowed=new[]{"onimusha_direction_probe.lua","onimusha_dualsense_bridge.lua","onimusha_haptics_automation.lua"}.Select(x=>Path.Combine(game,"reframework/autorun",x)).Append(Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.dll")).Append(Path.Combine(game,"reframework/plugins",SpeakerPlugin)).ToArray();
   foreach(var row in record["resources"]!.AsArray()){
    string target=row!["target"]!.ToString(),backup=row["backup"]!.ToString();
-   var allowed=new[]{"onimusha_direction_probe.lua","onimusha_dualsense_bridge.lua","onimusha_haptics_automation.lua"}.Select(x=>Path.Combine(game,"reframework/autorun",x)).Append(Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.dll"));
    if(!allowed.Contains(target,StringComparer.OrdinalIgnoreCase)||!backup.StartsWith(Path.Combine(runtime,"backup")+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("원본 복원 대상 오류");
    if(File.Exists(target)&&!Hash(target).Equals(row["sha256"]!.ToString(),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("설치 후 변경된 파일은 보존합니다: "+target);
    if(row["original_existed"]!.GetValue<bool>()&&!File.Exists(backup))throw new InvalidDataException("원본 백업이 없습니다: "+backup);
   }
+  var banks=record["speaker_banks"]?.AsArray()??[];
+  foreach(var b in banks){string target=b!["target"]!.ToString();if(!Path.GetDirectoryName(Path.GetFullPath(target))!.Equals(Path.GetFullPath(BankDir(game)),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("사운드 파일 경로 오류");if(File.Exists(target)&&!Hash(target).Equals(b["sha256"]!.ToString(),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("설치 후 변경된 사운드 파일은 보존합니다: "+target);}
   foreach(var row in record["resources"]!.AsArray()){string target=row!["target"]!.ToString();if(row["original_existed"]!.GetValue<bool>())File.Copy(row["backup"]!.ToString(),target,true);else if(File.Exists(target))File.Delete(target);}
-  File.WriteAllText(Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.ini"),"[OnimushaHaptics]\r\nDisabled=1\r\n",Encoding.Unicode);File.Move(recordPath,recordPath+".removed",true);Log("Uninstalled; cache/config preserved: "+game);
+  foreach(var b in banks){string target=b!["target"]!.ToString();if(File.Exists(target))File.Delete(target);}
+  string? loose=record["loose_file_loader_previous"]?.ToString();string fw=FwConfig(game);
+  if(banks.Count>0&&loose!="true"&&File.Exists(fw))File.WriteAllText(fw,SetLoose(File.ReadAllText(fw),false),new UTF8Encoding(false));
+  File.WriteAllText(Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.ini"),"[OnimushaHaptics]\r\nDisabled=1\r\n",Encoding.Unicode);
+  if(keep){record["enabled"]=false;Atomic(recordPath,record);Log("Turned off; files restored, runtime kept: "+game);}
+  else{File.Move(recordPath,recordPath+".removed",true);Log("Uninstalled; cache/config preserved: "+game);}
  }
 }

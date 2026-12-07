@@ -13,10 +13,21 @@ static class Program
             AppHost.Initialize();
             switch (command)
             {
+                case "engine-speaker-check": return EngineSpeakerLease.Check();
+                case "engine-speaker-diagnose": return EngineSpeakerRunner.Run(args,true);
+                case "engine-speaker-test": return EngineSpeakerRunner.Run(args,false);
+                case "engine-speaker-route-check": return EngineSpeakerRunner.Run([..args,"--silent-route"],false);
+                case "speaker-check": return ControllerSpeakerChecks.Run();
+                case "speaker-graph-check": return ControllerSpeakerChecks.ActualGraphs();
+                case "speaker-preview": return ControllerSpeakerChecks.Preview(args);
                 case "assets-prepare": return AutoAssets.Prepare(args);
                 case "assets-verify": return AutoAssets.Verify(args);
                 case "assets-game-check": return AutoAssets.CheckGame(args);
                 case "assets-native-prepare": return AutoAssets.PrepareNative(args);
+                case "assets-speaker-prepare": return SpeakerBanks.Prepare(args);
+                case "speaker-bank-check": return SpeakerBanks.Check();
+                case "outside-launch-check": return OutsideLaunch.Check();
+                case "outside-launch-fixture": return OutsideLaunch.Fixture(args);
                 case "supervise": return Supervisor.Run(args);
                 case "release-output": Automation.ReleaseHardware();return 0;
                 case "automation-check": return AutomationChecks.Run();

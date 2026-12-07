@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
@@ -26,5 +26,7 @@ sealed class OwnedJob:IDisposable
         if(AssignProcessToJobObject(handle,child.Handle))return;
         int error=Marshal.GetLastWin32Error();if(!child.HasExited){child.Kill();child.WaitForExit(2000);}throw new Win32Exception(error,"Cannot contain owned worker");
     }
+    // 3.23.1: an explorer-started worker may already be in a job; keep it running (heartbeat still bounds its life).
+    public bool TryAdd(Process child)=>AssignProcessToJobObject(handle,child.Handle);
     public void Dispose()=>handle.Dispose();
 }

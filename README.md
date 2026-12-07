@@ -1,73 +1,70 @@
-# 귀무자 DualSense 햅틱
+# 귀무자 DualSense 햅틱·스피커
 
-[![Windows build](https://github.com/shun9092/onimusha_haptic_dualsense/actions/workflows/windows.yml/badge.svg)](https://github.com/shun9092/onimusha_haptic_dualsense/actions/workflows/windows.yml)
-[다운로드 / Releases](https://github.com/shun9092/onimusha_haptic_dualsense/releases/latest) · [설치·저장 경로](docs/INSTALL.md) · [용량 줄이기](docs/STORAGE.md) · [소스 빌드](docs/BUILD.md)
+[![Windows build](https://github.com/shun9092/onimusha_dualsense_haptic_speaker/actions/workflows/windows.yml/badge.svg)](https://github.com/shun9092/onimusha_dualsense_haptic_speaker/actions/workflows/windows.yml)
 
-**Onimusha: Way of the Sword PC판의 DualSense / DualSense Edge 햅틱을 위한 비공식 모드입니다.**
-패링·쳐내기·가드·일격·납도·기염 등의 촉감과 어댑티브 트리거를 연결하고, 게임 실행 시 자동 시작 및 출력 프로그램 중단 복구를 제공합니다.
+**[⬇ 다운로드·설치 방법](DOWNLOAD.md)** · [최신 릴리스](https://github.com/shun9092/onimusha_dualsense_haptic_speaker/releases/latest) · [듀얼센스 스피커 원리](docs/DUALSENSE-SPEAKER.md) · [설치·저장 경로](docs/INSTALL.md) · [소스 빌드](docs/BUILD.md)
 
-[AInine9/Onimusha-DualSense](https://github.com/AInine9/Onimusha-DualSense)를 바탕으로 사용자 조정 촉감과 이벤트 판별·방향 추정·자동 실행 기능을 더한 프로젝트입니다. **PS5 공식 햅틱을 그대로 재현하거나 PS5 출력 플러그인을 에뮬레이션하는 프로그램은 아닙니다.**
+**Onimusha: Way of the Sword(귀무자 검의 길) PC판을 위한 DualSense / DualSense Edge 비공식 모드입니다.**
 
-## 빠른 설치
+- **햅틱·어댑티브 트리거:** 패링·쳐내기·가드·일격·납도·기염·혼 흡수·활 등의 촉감과 L2/R2 장력을 연결합니다.
+- **듀얼센스 스피커:** PS5판에서 컨트롤러 스피커로 나오는 소리를 PC에서도 스피커로 출력합니다. 패링·가드·쳐내기·베기·혼 흡수·기염·메뉴·UI·아이템 등이 해당됩니다.
+- **자동 실행:** 한 번 설치하면 Steam에서 게임을 켤 때 자동으로 시작합니다. 관리창에서 켜기/끄기와 제거를 할 수 있습니다.
+
+[AInine9/Onimusha-DualSense](https://github.com/AInine9/Onimusha-DualSense)를 바탕으로 사용자 조정 촉감, 이벤트 판별, 자동 실행, 듀얼센스 스피커 기능을 더한 프로젝트입니다. CAPCOM·Sony의 공식 제품이 아닙니다.
+
+## 빠른 시작
 
 1. 게임에 호환되는 [REFramework](https://github.com/praydog/REFramework)를 설치합니다.
-2. 게임과 기존 햅틱/원본 모드 콘솔을 종료합니다.
-3. Releases에서 `Onimusha-Haptics.exe`를 받아 **`OnimushaWotS.exe`와 같은 폴더**에 넣고 실행합니다.
-4. 최초 실행 시 게임 자료 확인 → 정상 캐시 재사용 또는 추출·변환 → 원본 백업·설치가 자동으로 진행됩니다.
-5. 완료 후에는 **Steam에서 게임만 실행**하면 됩니다. 관리창을 닫아도 햅틱은 유지됩니다.
+2. [Releases](https://github.com/shun9092/onimusha_dualsense_haptic_speaker/releases/latest)에서 `Onimusha-Haptics.exe`를 받습니다.
+3. 게임을 종료한 상태에서 실행하면 게임 폴더를 찾아 자동으로 설치합니다.
+4. 이후에는 **Steam에서 게임만 실행**하면 햅틱과 스피커가 자동으로 시작됩니다.
 
-첫 준비에는 도구 다운로드를 위한 인터넷 연결과 수 GB의 임시 공간이 필요합니다. 게임 실행파일·PAK·전체 음원 캐시·PS5 추출 파일은 이 저장소에 포함하지 않습니다. 필요한 PC 게임 자료는 사용자의 설치본에서 로컬로 준비합니다. `assets/data/user`는 튜닝한 햅틱 참조 파형입니다.
+자세한 순서와 문제 해결은 **[DOWNLOAD.md](DOWNLOAD.md)** 를 보세요.
+
+## 관리창
+
+| 버튼 | 동작 |
+| --- | --- |
+| 설치 / 업데이트 | 처음 설치 또는 새 버전으로 업데이트 (게임 종료 상태) |
+| 게임 실행 | Steam으로 게임 실행 |
+| 햅틱 중지 / 재개 | 게임 중 현재 세션에서만 멈춤·재개 |
+| 자동 실행 끄기 / 켜기 | 끄면 게임에 추가한 파일을 모두 빼고 설정을 원래대로 돌립니다. 켜면 보관한 사본으로 즉시 다시 설치합니다 (게임 종료 상태) |
+| 제거 | 원래 상태로 복원하고 설치 기록 삭제. 음원 캐시와 사용자 설정은 보존 |
+| 듀얼센스 스피커 출력 / 음량 | 스피커 사용 여부와 음량(0~100%). 게임 중 변경하면 출력을 다시 시작해 바로 적용 |
+
+## Steam 원본 파일을 바꾸지 않습니다
+
+- 게임 실행 파일과 PAK(`re_chunk_000.pak` 등)는 **수정하지 않습니다.**
+- **스피커:** PC판 사운드 데이터에는 컨트롤러 스피커로 가는 믹서 음량이 -96dB(무음)로 들어 있습니다. PS5판은 0/-9/-12dB입니다.
+  - 설치할 때 **사용자 PC의 게임에서** 해당 사운드 은행 15개를 꺼내 음량 값 32곳만 PS5 값으로 고칩니다.
+  - 고친 사본은 `natives/stm/sound/wwise` 폴더에 **추가**하고, REFramework 파일 로더가 원본 대신 읽습니다.
+  - 원본과 결과는 SHA-256으로 검사하며, 게임 버전이 다르면 설치하지 않습니다.
+  - 이 저장소와 배포 파일에는 **게임 데이터가 들어 있지 않습니다.** 위치·해시·음량 값 목록([speaker_bank_patches.json](assets/bin/speaker_bank_patches.json))만 있습니다.
+- REFramework 설정 `LooseFileLoader_Enabled`만 켜고, 끄기·제거 시 원래 값으로 되돌립니다.
+- 같은 이름의 다른 파일이 이미 있으면 덮어쓰거나 지우지 않습니다.
+
+원리와 PS5 데이터 분석 결과는 [docs/DUALSENSE-SPEAKER.md](docs/DUALSENSE-SPEAKER.md)에 정리했습니다.
 
 ## 일반판과 Lite
 
 | 파일 | 용도 | .NET 별도 설치 |
 | --- | --- | --- |
-| `Onimusha-Haptics.exe` | 준비 과정이 적은 일반 사용자용, 런타임 포함 | 필요 없음 |
-| `Onimusha-Haptics-Lite.exe` | 작은 다운로드·설치 크기를 원하는 사용자용 | **.NET 9 Windows Desktop Runtime x64** 필요 |
+| `Onimusha-Haptics.exe` | 일반 사용자용, 런타임 포함 | 필요 없음 |
+| `Onimusha-Haptics-Lite.exe` | 작은 다운로드 | **.NET 9 Windows Desktop Runtime x64** 필요 |
 
-Lite도 게임 자료 추출과 자동 실행 기능은 같습니다. 일반 .NET Runtime만 설치한 환경에는 Windows Forms가 없을 수 있으므로 **Windows Desktop Runtime**을 사용하세요. 실행 파일 크기가 작아져도 실제 재생용 음원 캐시 용량은 별개입니다.
+## 확인된 범위와 한계
 
-## 사용과 상태
-
-관리창에는 상태, 설치/업데이트, 게임 실행, 햅틱 중지/재개, 제거가 있습니다. 출력 장애 시 중지 버튼 자리에 출력 재시작이 표시됩니다.
-
-- 설치·업데이트·제거: 게임을 종료한 상태에서 진행합니다.
-- 중지·재개: 게임 중에도 가능합니다. 사용자 중지는 현재 게임 실행 동안 유지됩니다.
-- 관리창 종료: 햅틱을 중지하지 않습니다. 게임 종료 시 출력이 정리됩니다.
-- 원본 Start-Mod나 다른 테스트 출력을 동시에 실행하지 마세요. 중복 출력이 있으면 자동 출력은 기다립니다.
-- 새 버전은 게임 종료 후 실행 파일을 교체하고 실행합니다. 기존 설정과 원본 백업을 유지하며 업데이트합니다.
-
-## 기능과 현재 한계
-
-| 항목 | 동작 |
-| --- | --- |
-| 패링 | 원본 이벤트·음원 진행을 기준으로 충격/마찰을 연결하고 슬로우에 맞춰 진행 |
-| 방향·굴림 | 카메라와 관절/무기 움직임 및 센서 후보를 이용한 방향·회전 질감 추정 |
-| 쳐내기·가드·투사체 | 판별된 방어 종류에 따라 충격과 잔향 구성 |
-| 일격 | 확인된 공격 결과를 기준으로 충격 재생, 앞선 잔향 교체 |
-| 납도 | 검증된 동작·음원 신호에 맞춘 마찰과 끝의 접촉 |
-| 기염 | 상태·무기/납도 조건을 반영한 불꽃 촉감 |
-| 자동 복구 | 별도 감시/출력 프로세스, 제한된 재시도, 오래된 충격 재생 방지 |
-
-실제 칼날의 연속 접촉 궤적을 물리적으로 확정한 구현은 아닙니다. 모든 적·애니메이션·게임 업데이트에 대한 완전한 검증도 끝난 상태가 아닙니다. 사용자 승인 효과는 유지하며 개선 중입니다.
-
-**USB 연결의 DualSense Edge를 우선 검증했습니다.** Pico 2W/DS5Dongle 무선은 과거 출력 누락이 보고되어 해결 완료로 보지 않습니다. 일반 Bluetooth를 포함한 모든 연결의 동일한 동작을 보장하지 않습니다.
-
-## 저장 위치와 정리
-
-설치본은 `<게임>/reframework/Onimusha-Haptics-Auto`, 신규 캐시는 `<게임>/reframework/Onimusha-Haptics-Assets`입니다. 설치용 임시 자료와 로그는 `%LOCALAPPDATA%/OnimushaHaptics`에 저장합니다.
-
-설치 성공 후 **자체 생성 캐시의 중간 sources/tools와 설치용 packages 복사본을 정리**합니다. 재생용 WAV는 유지합니다. 기존 원본 모드 캐시를 재사용 중이라면 그 폴더는 계속 필요하며 임의로 지우면 안 됩니다. [전체 경로·삭제 영향](docs/INSTALL.md), [측정·절약 방법](docs/STORAGE.md)을 확인하세요.
+- **USB 연결 DualSense Edge**에서 햅틱·트리거·스피커 동작을 확인했습니다.
+- Pico 2W/DS5Dongle 무선과 일반 Bluetooth는 같은 동작을 보장하지 않습니다.
+- **Steam Input이 켜진 환경**에서도 동작하도록, 출력 프로그램은 Windows 탐색기를 통해 게임 프로세스 밖에서 실행합니다. 게임 프로세스 안에서는 Steam이 실제 컨트롤러를 숨기기 때문입니다.
+- 오브젝트 파괴음은 PS5판에서도 스피커 출력 대상이 아닌 것으로 분석했습니다(데이터 기준).
+- 실제 칼날 접촉 궤적을 물리적으로 확정한 구현은 아닙니다. 모든 적·애니메이션·게임 업데이트에 대한 완전한 검증도 끝나지 않았습니다.
 
 ## 개발·문제 보고
 
-- [빌드·GitHub Actions·릴리스](docs/BUILD.md)
-- [구조와 검증 범위](docs/ARCHITECTURE.md)
-- [변경 이력](CHANGELOG.md)
-- [문제 보고](https://github.com/shun9092/onimusha_haptic_dualsense/issues)
+- [빌드·GitHub Actions·릴리스](docs/BUILD.md) · [구조와 검증 범위](docs/ARCHITECTURE.md) · [변경 이력](CHANGELOG.md)
+- [문제 보고](https://github.com/shun9092/onimusha_dualsense_haptic_speaker/issues): 버전, 연결 방식(USB 등), 문제가 난 동작, `%LOCALAPPDATA%/OnimushaHaptics/setup.log`의 관련 부분을 적어 주세요. 계정 정보나 게임 파일은 올리지 마세요.
 
-문제 보고에는 버전, USB/Pico 등 연결 방식, 문제가 발생한 동작, `%LOCALAPPDATA%/OnimushaHaptics/setup.log`의 관련 부분을 적어주세요. 계정 정보나 전체 게임 파일은 올리지 마세요.
+## 라이선스
 
-## 라이선스·기여 원본
-
-코드는 [MIT License](LICENSE)를 따릅니다. 원본 프로젝트와 구성요소 출처는 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)에 있습니다. CAPCOM·Sony의 공식 제품이나 지원을 받는 프로젝트가 아닙니다.
+코드는 [MIT License](LICENSE)를 따릅니다. 원본 프로젝트와 구성요소 출처는 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)에 있습니다.

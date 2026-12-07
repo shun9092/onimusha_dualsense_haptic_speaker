@@ -1,4 +1,4 @@
-param([switch]$Lite,[switch]$SkipNative)
+﻿param([switch]$Lite,[switch]$SkipNative)
 $ErrorActionPreference='Stop'
 $taskRoot=Split-Path $PSScriptRoot -Parent
 $taskFlavor=if($Lite){'lite'}else{'standard'}
@@ -11,6 +11,12 @@ if(-not $SkipNative){
  if($LASTEXITCODE -ne 0){throw 'Native loader build failed. Install Visual Studio C++ x64 Build Tools.'}
 }
 if(-not(Test-Path -LiteralPath $taskNative)){throw 'Native loader is missing.'}
+$taskSpeaker=Join-Path $taskAsset 'native\OnimushaEngineSpeaker.dll'
+if(-not $SkipNative){
+ & (Join-Path $taskRoot 'src\EngineSpeakerNative\Build.cmd') $taskSpeaker
+ if($LASTEXITCODE -ne 0){throw 'Engine speaker plugin build or native tests failed.'}
+}
+if(-not(Test-Path -LiteralPath $taskSpeaker)){throw 'Engine speaker plugin is missing.'}
 $taskPA=Join-Path $taskAsset 'bin\libportaudio64bit.dll'
 if((Get-FileHash -LiteralPath $taskPA).Hash -ne 'ec080194f01e4095c7fb43dbd7ed05af922c5b34295056a9ff56782741d65481'){throw 'PortAudio checksum mismatch'}
 $env:NUGET_PACKAGES=Join-Path $taskRoot '.build\nuget-packages'

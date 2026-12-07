@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 namespace OnimushaManager;
 static class Checks
 {
@@ -25,7 +25,21 @@ static class Checks
   string ui=Path.Combine(autorun,"onimusha_haptics_automation.lua"),saved=File.ReadAllText(ui);File.AppendAllText(ui,"\n-- foreign modification fixture");
   bool refused=false;try{Backend.InstallReady(game,package,cache,_=>{});}catch(InvalidDataException){refused=true;}if(!refused||Backend.Read(cfg)["gain"]!.GetValue<double>()!=1.23)throw new Exception("modified Lua was overwritten");File.WriteAllText(ui,saved);
   string worker=Path.Combine(Backend.Runtime(game),"bin/OnimushaDualSense.exe");if(Backend.Run(worker,["automation-check"],_=>{})!=0)throw new Exception("self-contained supervisor fixture failed");
+  // 3.23.0 speaker banks + on/off fixture (synthetic bank bytes, no game data)
+  string spk=Path.Combine(root,"speaker");Directory.CreateDirectory(Path.Combine(spk,"data/speaker_banks"));byte[] fake=System.Text.Encoding.ASCII.GetBytes("BKHD fixture bank");File.WriteAllBytes(Path.Combine(spk,"data/speaker_banks/hit_cmn.sbnk.1.x64"),fake);
+  string fakeSha=Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(fake));Backend.Atomic(Path.Combine(spk,"data/speaker_banks.json"),new JsonObject{["banks"]=new JsonArray(new JsonObject{["name"]="hit_cmn.sbnk.1.x64",["sha256"]=fakeSha})});
+  string fw=Backend.FwConfig(game);File.WriteAllText(fw,"FontSize=16\nLooseFileLoader_Enabled=false\nOther=1\n");string fwBefore=File.ReadAllText(fw);
+  string bank=Path.Combine(Backend.BankDir(game),"hit_cmn.sbnk.1.x64"),plugin=Path.Combine(game,"reframework/plugins",Backend.SpeakerPlugin),loader=Path.Combine(game,"reframework/plugins/OnimushaHapticsLoader.dll");
+  Backend.InstallReady(game,package,cache,_=>{},null,spk);
+  if(Backend.Hash(bank)!=fakeSha||!File.Exists(plugin)||!File.ReadAllText(fw).Contains("LooseFileLoader_Enabled=true")||!File.ReadAllText(fw).Contains("Other=1")||Backend.Read(cfg)["engine_speaker"]?.GetValue<bool>()!=true||Backend.Read(cfg)["gain"]!.GetValue<double>()!=1.23)throw new Exception("speaker install failed");
+  Backend.Disable(game);
+  if(File.Exists(bank)||File.Exists(plugin)||File.Exists(loader)||File.ReadAllText(fw)!=fwBefore||!Backend.Installed(game)||Backend.Enabled(game)||Backend.NeedsSetup(game)||Backend.Hash(bridge)!=before)throw new Exception("off did not restore the game");
+  File.WriteAllText(bank,"foreign");bool foreign=false;try{Backend.Enable(game,_=>{});}catch(InvalidDataException){foreign=true;}if(!foreign||File.ReadAllText(bank)!="foreign"||Backend.Enabled(game))throw new Exception("foreign sound file overwritten");File.Delete(bank);
+  Backend.Enable(game,_=>{});
+  if(Backend.Hash(bank)!=fakeSha||!File.Exists(plugin)||!File.Exists(loader)||!Backend.Enabled(game)||!File.ReadAllText(fw).Contains("LooseFileLoader_Enabled=true")||Directory.GetFiles(Backend.Runtime(game),"manager-*.tmp.*").Length!=0)throw new Exception("on did not restore installation");
+  File.WriteAllText(bank,"changed after install");bool kept=false;try{Backend.Uninstall(game);}catch(InvalidDataException){kept=true;}if(!kept||!Backend.Installed(game))throw new Exception("changed sound file was removed");File.WriteAllBytes(bank,fake);
   Backend.Uninstall(game);if(Backend.Hash(bridge)!=before||Backend.Installed(game))throw new Exception("uninstall restoration failed");
-  Backend.Atomic(Path.Combine(root,"manager-check.json"),new JsonObject{["result"]="passed",["utf8_stdout_stderr_roundtrip"]=true,["payload_hashes"]=true,["local_game_discovery"]=true,["path_containment"]=true,["install_update_remove"]=true,["user_settings_preserved"]=true,["modified_lua_refused"]=true,["worker_children_and_recovery"]=true,["intermediate_cleanup_keeps_pcm"]=true,["actual_game_modified"]=false,["hardware_output"]="not opened"});return 0;
+  if(File.Exists(bank)||File.Exists(plugin)||File.ReadAllText(fw)!=fwBefore)throw new Exception("speaker uninstall restoration failed");
+  Backend.Atomic(Path.Combine(root,"manager-check.json"),new JsonObject{["result"]="passed",["utf8_stdout_stderr_roundtrip"]=true,["payload_hashes"]=true,["local_game_discovery"]=true,["path_containment"]=true,["install_update_remove"]=true,["user_settings_preserved"]=true,["modified_lua_refused"]=true,["worker_children_and_recovery"]=true,["intermediate_cleanup_keeps_pcm"]=true,["speaker_banks_install_off_on_remove"]=true,["foreign_sound_file_refused"]=true,["loose_loader_restored"]=true,["actual_game_modified"]=false,["hardware_output"]="not opened"});return 0;
  }
 }

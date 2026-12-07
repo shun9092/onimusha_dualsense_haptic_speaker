@@ -1,3 +1,4 @@
+﻿using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.IO.MemoryMappedFiles;
 using System.Text.Json.Nodes;
@@ -30,6 +31,7 @@ static class Automation
         try
         {
             using(var probe=new Mutex(false,@"Local\OnimushaDualSenseBridge",out bool free)){if(!free)return;}
+            if(Environment.GetEnvironmentVariable("ONIMUSHA_CHILD_LAUNCH")!="1"){var s=AppHost.StartInfo("release-output");if(OutsideLaunch.TryStart(s.FileName,OutsideLaunch.Quote(s.ArgumentList),s.WorkingDirectory,out _))return;}
             using var release=AppHost.Launch("release-output");OwnedChildren?.Add(release);
             if(!release.WaitForExit(1500)){release.Kill();release.WaitForExit(1000);}
         }
@@ -64,6 +66,8 @@ sealed class WorkerHeartbeat:IDisposable
     public void WorkerBeat()=>view.Write(24,Stopwatch.GetTimestamp());
     public void Ready(){WorkerBeat();view.Write(32,1);}
     public bool IsReady=>view.ReadInt32(32)==1;
+    public int WorkerPid=>view.ReadInt32(40);
+    public void PublishWorkerPid()=>view.Write(40,Environment.ProcessId);
     public double WorkerAge=>Age(24);
     public double ParentAge=>Age(16);
     double Age(long offset){long value=view.ReadInt64(offset);return value==0?double.PositiveInfinity:(Stopwatch.GetTimestamp()-value)/(double)Stopwatch.Frequency;}
@@ -81,7 +85,8 @@ static class SupervisedWorker
         int parent=int.Parse(Automation.Arg(args,"--parent-pid")!);
         if(!name.StartsWith($"Local\\OnimushaHaptics.{parent}.",StringComparison.Ordinal))throw new InvalidDataException("Invalid lease name");
         var config=Configuration.Read();game=Automation.BindGame(int.Parse(Automation.Arg(args,"--game-pid")!),long.Parse(Automation.Arg(args,"--game-created")!),config.Game);
-        lease=new(name,false,parent);lease.WorkerBeat();
+        lease=new(name,false,parent);lease.PublishWorkerPid();lease.WorkerBeat();
+        try{using var self=Process.GetCurrentProcess();Files.Save(Files.Data("worker-launch.json"),new{version="3.23.1",pid=Environment.ProcessId,steam_overlay_in_process=self.Modules.Cast<ProcessModule>().Any(m=>m.ModuleName.StartsWith("gameoverlayrenderer",StringComparison.OrdinalIgnoreCase)),dualsense_hid_visible=Hid.Find().Count,steam_env=Environment.GetEnvironmentVariable("SteamGameId")!=null,at=DateTimeOffset.Now.ToString("o")});}catch(Exception e){Files.Log("Worker diagnostics skipped: "+e.Message);}
     }
     public static bool Tick()
     {if(lease==null)return true;lease.WorkerBeat();return lease.ParentAge<6&&game?.HasExited==false;}
@@ -92,6 +97,15 @@ static class SupervisedWorker
 static class Supervisor
 {
     public static bool Hung(bool ready,double age,double uptime,double heartbeatTimeout=6,double startupTimeout=60)=>ready?age>heartbeatTimeout:uptime>startupTimeout;
+    // 3.23.0: DualSense speaker joins the same worker when the manager enabled it (read on each launch).
+    internal static string[] SpeakerArguments()=>SpeakerArguments(File.Exists(Files.At("config.json"))?Files.Read(Files.At("config.json")):new JsonObject());
+    internal static string[] SpeakerArguments(JsonNode config)
+    {
+        if(config["engine_speaker"]?.GetValue<bool>()!=true)return [];
+        int volume=config["engine_speaker_volume"]?.GetValue<int>()??50;
+        if(volume is <0 or >100)throw new InvalidDataException("engine_speaker_volume must be 0..100");
+        return ["--engine-speaker","--engine-volume",volume.ToString(System.Globalization.CultureInfo.InvariantCulture)];
+    }
     public static int Run(string[] args)
     {
         Files.ReducedLogging=true;Files.EchoLogsToConsole=false;
@@ -108,7 +122,7 @@ static class Supervisor
         DateTime lastRequestStamp=DateTime.MinValue;
         void Status()
         {
-            var state=new{version="3.20.0",supervisor_pid=Environment.ProcessId,supervisor_session=supervisorSession,game_id=gameId,game_pid=gamePid,running=!game.HasExited,worker_pid=worker?.Id,worker_running=worker!=null&&!worker.HasExited,generation,manual_stop=manual,fault,reason};
+            var state=new{version="3.23.1",supervisor_pid=Environment.ProcessId,supervisor_session=supervisorSession,game_id=gameId,game_pid=gamePid,running=!game.HasExited,worker_pid=worker?.Id,worker_running=worker!=null&&!worker.HasExited,generation,manual_stop=manual,fault,reason};
             Files.Atomic(Files.Data("supervisor.status.json"),state);Files.Atomic(Path.Combine(uiData,"onimusha_haptics_status.json"),state);
         }
         void StopOwned()
@@ -172,8 +186,8 @@ static class Supervisor
                             File.Delete(Files.Data("stop.request"));
                             string name=$"Local\\OnimushaHaptics.{Environment.ProcessId}.{Guid.NewGuid():N}";
                             lease=new(name,true,Environment.ProcessId);generation++;
-                            worker=AppHost.Launch("prototype","--play","--supervised","--lease",name,"--parent-pid",Environment.ProcessId.ToString(),"--game-pid",gamePid.ToString(),"--game-created",created.ToString());
-                            children.Add(worker);launched=now;reason="running";
+                            worker=OutsideLaunch.StartWorker([.."prototype --play --supervised --lease".Split(' '),name,"--parent-pid",Environment.ProcessId.ToString(),"--game-pid",gamePid.ToString(),"--game-created",created.ToString(),..SpeakerArguments()],lease,Files.Log);
+                            if(!children.TryAdd(worker))Files.Log("Worker not in job; heartbeat stop still applies: "+Marshal.GetLastWin32Error());launched=now;reason="running";
                         }
                         catch(Exception e)
                         {worker?.Dispose();worker=null;lease?.Dispose();lease=null;double? delay=budget.Failed(now,Automation.Fatal(e)?78:1);fault=delay==null;nextStart=now+(delay??0);reason="launch_failed: "+e.Message;}

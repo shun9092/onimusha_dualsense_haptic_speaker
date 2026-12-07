@@ -211,7 +211,15 @@ static class Bridge
         float gauntletResistance=Files.Read(Files.At("config.json"))["gauntlet_resistance"]?.GetValue<float>()??.65f;
         if(!float.IsFinite(gauntletResistance)||gauntletResistance<0||gauntletResistance>1)throw new InvalidDataException("gauntlet_resistance must be 0..1");
         byte[] gauntletIdle=Protocol.Feedback(profiles[0]["_PowerList"]!.AsArray().Select(n=>n!.GetValue<float>()).ToArray(),config.AdaptiveTriggerStrength*gauntletResistance);
-        var mixer = new Mixer(samples, config.Gain){CatchUpToWallClock=false};
+        if(args.Contains("--speaker")&&args.Contains("--engine-speaker"))throw new InvalidDataException("추출 음원과 엔진 스피커 출력을 동시에 시작할 수 없습니다.");
+        using var engineSpeaker=args.Contains("--engine-speaker")?OpenEngineSpeaker(config.Game):null;
+        engineSpeaker?.SetSpatial(args.Contains("--engine-spatial"));
+        engineSpeaker?.SetObservation(args.Contains("--engine-observe"));
+        engineSpeaker?.UseExistingListener(args.Contains("--engine-existing-listener"));
+        float engineVolume=engineSpeaker==null?0:EngineSpeakerLease.VolumeArgument(args);
+        using var speaker=args.Contains("--speaker")?new ControllerSpeaker(Files.Data("speaker/routes.json"),volumePercent:ControllerSpeaker.VolumeArgument(args)):null;
+        var mixer = new Mixer(samples, config.Gain){CatchUpToWallClock=false,Speaker=speaker?.Pcm};
+        if(speaker!=null)Files.Log($"USB controller speaker test enabled: {speaker.EventCount} matched event graphs; independent random rules, incomplete DSP emulation.");
         if (PrototypeHost.Enabled) { DefenseAnchors.Configure(samples, extensions); OriginalHaptics.Load(samples,extensions);SheatheRuntime.Register(extensions);FlickMotion.Register(samples,extensions);StaggerFinisher.Register(samples,extensions); }
         using var prototype = PrototypeHost.Enabled ? new PrototypeController(config.Game, mixer) : null;
         var queue = new FeedbackQueue(mixer, extensions, Files.Log);
@@ -295,6 +303,7 @@ static class Bridge
                         if (accepted != null)
                         {
                             state = next!; last = accepted;
+                            speaker?.Activity(soundOutputAvailable&&outputs.Route==RuntimeOutputRoute.Audio,focus&&accepted.Active&&state["gameplay_allowed"]?.GetValue<bool>()==true,focus&&accepted.UiAllowed,inbox.Session);
 #if DEVELOPER
                             defenseTrace.Consume(state);
 #endif
@@ -306,7 +315,7 @@ static class Bridge
                                 foreach (var ev in accepted.Events)
                                 {
                                     string kind = ev["kind"]!.GetValue<string>();
-                                    if (kind == "stop") {queue.Clear();SheatheRuntime.Cancel();}
+                                    if (kind == "stop") {queue.Clear();SheatheRuntime.Cancel();speaker?.Stop();}
                                     else if (kind == "defense_stop") queue.StopParry(ev["id"]!.ToString());
                                     else if (kind == "extended")
                                     {
@@ -317,6 +326,7 @@ static class Bridge
                                         if (allowed)
                                         {
                                             double eventTime = now - Inbox.EventAge(state, ev, accepted.SnapshotAge);
+                                            speaker?.Observe(id,ev["switches"],eventTime,now,allowed);
                                             if (ev["defense_kind"] is JsonNode defense) queue.SetDefense(defense.GetValue<string>(), now);
                                             if(SheatheRuntime.Event(id,now)){Files.Log($"Sheathe event {id} seq={ev["seq"]}");continue;}
                                             if(extensions.Available.TryGetValue(id,out var interrupt)&&interrupt.Kind is "attack" or "contact" or "parry" or "deflect" or "guard" or "damage" or "dodge")SheatheRuntime.Cancel();
@@ -333,6 +343,8 @@ static class Bridge
                 bool active = last != null && now - inbox.Last < .75 && last.Active && focus;
                 bool uiAllowed = last != null && now - inbox.Last < .75 && last.UiAllowed && focus;
                 bool gameplay = active && state?["gameplay_allowed"]?.GetValue<bool>() == true;
+                speaker?.Activity(soundOutputAvailable&&outputs.Route==RuntimeOutputRoute.Audio,gameplay,uiAllowed,inbox.Session);
+                engineSpeaker?.Tick(soundOutputAvailable&&outputs.Route==RuntimeOutputRoute.Audio&&(gameplay||uiAllowed),engineVolume);
                 prototype?.Update(now, config.Gain>0 && focus && gameplay && soundOutputAvailable && last?.NativeBow != true,
                     state?["legacy_suppressed"]?.GetValue<bool>() == true,queue.HasAudibleWork);
                 // The original bridge already validates focus, pause and gameplay freshness.
@@ -382,6 +394,8 @@ static class Bridge
                 {
                     prototype?.Silence();
                     queue.Clear(); active = false; gameplay = false; trigger = -1; suppress = false;
+                    speaker?.Stop();
+                    engineSpeaker?.Tick(false,0);
                     soulPulseUntil = double.NegativeInfinity;
                 }
                 if (trigger != lastTrigger) { Files.Log($"Trigger={trigger}; active={active}"); lastTrigger = trigger; }
@@ -403,7 +417,7 @@ static class Bridge
                 // The physical trigger travel determines when resistance is felt.
                 left = SelectLeftTrigger(config, gameplay, nativeOwnsLeft, now, lastControl,
                     soulPulseUntil, left, soulVibration, gauntletOutput);
-                hid.TrySend(Protocol.Report(right, left, suppress), now);
+                hid.TrySend(Protocol.Report(right, left, suppress,speaker==null&&engineSpeaker==null?null:soundOutputAvailable&&outputs.Route==RuntimeOutputRoute.Audio&&(gameplay||uiAllowed)?ControllerSpeaker.HardwareVolume:(byte)0), now);
                 if (now - lastStatus > 2)
                 {
                     Files.Log($"L2 input known={l2Known} analog={leftTriggerInput.Analog} held={l2Held} status={leftTriggerInput.Status}; gauntlet=non-vibrating resistance");
@@ -415,7 +429,7 @@ static class Bridge
                         output_skipped_frames = mixer.SkippedFrames, control_writes = hid.ControlWrites,
                         control_reports_coalesced = hid.CoalescedReports, stale_events_dropped = inbox.StaleEvents,
                         lua_stale_events_dropped = state?["stale_events_dropped"]?.DeepClone(),
-                        session = inbox.Session, heartbeat_age = now - inbox.Last, lua_errors = state?["errors"]?.DeepClone() })) lastStatus = now;
+                        engine_speaker=engineSpeaker?.ReadStatus(),controller_speaker=speaker?.Status(),session = inbox.Session, heartbeat_age = now - inbox.Last, lua_errors = state?["errors"]?.DeepClone() })) lastStatus = now;
                 }
                 if (seconds > 0 && now - began >= seconds) break;
                 Thread.Sleep(CompanionLoopSleepMilliseconds);
@@ -424,11 +438,16 @@ static class Bridge
         }
         finally
         {
+            speaker?.Stop();
+            engineSpeaker?.Stop();
+            if(speaker!=null||engineSpeaker!=null)hid.TrySend(Protocol.Report(audio:false,speakerVolume:0),Files.Now);
             outputs?.Dispose();
             mixer.Stop(); outputEnabled = false;
             try { WriteControl(false); }
             finally { hid.Release(); Files.Atomic(Files.Data("status.json"), new { running = false }); Files.Log("Output stopped; both triggers released.");SupervisedWorker.Close(); }
         }
     }
+    // 3.23.0: haptics must keep running when the speaker path is unavailable (plugin missing, tester open).
+    static EngineSpeakerLease? OpenEngineSpeaker(string game){try{return new EngineSpeakerLease(game,2);}catch(InvalidOperationException e){Files.Log("Engine speaker unavailable; haptics continue: "+e.Message);return null;}}
     static bool ReadableError(Exception e) => e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or InvalidDataException or KeyNotFoundException or NullReferenceException or FormatException;
 }

@@ -82,3 +82,6 @@ non-binding requests be included along with the license above.
 UPSTREAM SOURCE
 Based on AInine9/Onimusha-DualSense (MIT), https://github.com/AInine9/Onimusha-DualSense
 The data/user files are tuned tactile reference profiles. Full game audio caches, PAK files, PS5 files and extracted native media are not distributed in this source tree. Native media is prepared from the local PC game during setup.
+
+DUALSENSE SPEAKER
+assets/bin/speaker_bank_patches.json lists only file paths, SHA-256 hashes, byte offsets and volume values. The sound banks themselves are extracted from the user's own PC game at install time and are never distributed. ree-pak-cli (https://github.com/eigeen/ree-pak-rs) is downloaded at setup with a pinned SHA-256.

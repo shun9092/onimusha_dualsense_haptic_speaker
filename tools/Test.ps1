@@ -1,4 +1,4 @@
-param([switch]$Lite)
+﻿param([switch]$Lite)
 $ErrorActionPreference='Stop'
 $taskRoot=Split-Path $PSScriptRoot -Parent
 $taskName=if($Lite){'Onimusha-Haptics-Lite.exe'}else{'Onimusha-Haptics.exe'}
@@ -12,3 +12,8 @@ if($taskProcess.ExitCode -ne 0){
  throw ('Fixture failed: '+$taskProcess.ExitCode)
 }
 Get-Content -LiteralPath (Join-Path $taskFixture 'manager-check.json')
+$taskWorker=Join-Path $taskFixture 'game/reframework/Onimusha-Haptics-Auto/bin/OnimushaDualSense.exe'
+foreach($taskCheck in 'speaker-bank-check','engine-speaker-check','automation-check'){
+ & $taskWorker $taskCheck
+ if($LASTEXITCODE -ne 0){throw ('Worker check failed: '+$taskCheck)}
+}

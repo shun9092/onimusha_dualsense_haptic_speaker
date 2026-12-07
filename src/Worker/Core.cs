@@ -119,10 +119,14 @@ static class Protocol
         result[9] = (byte)(MinimumVibrationHertz + (int)(frequency * (MaximumVibrationHertz - MinimumVibrationHertz) + .5));
         return result;
     }
-    public static byte[] Report(byte[]? right = null, byte[]? left = null, bool audio = true)
+    public static byte[] Report(byte[]? right = null, byte[]? left = null, bool audio = true, byte? speakerVolume = null)
     {
         byte[] result = new byte[48]; result[0] = 2; result[1] = audio ? (byte)0x0c : (byte)0x0e;
-        (right ?? Off).CopyTo(result, 11); (left ?? Off).CopyTo(result, 22); return result;
+        (right ?? Off).CopyTo(result, 11); (left ?? Off).CopyTo(result, 22);
+        // SDL's DS5EffectsState payload starts after USB report ID 0x02.
+        // Preserve both trigger modes and headphone volume; update speaker route/volume only.
+        if(speakerVolume is byte volume){result[1]|=0xa0;result[6]=Math.Min(volume,(byte)100);result[8]=volume==0?(byte)0:(byte)0x30;}
+        return result;
     }
 }
 
@@ -203,6 +207,7 @@ static class Wave
 sealed class Mixer(IDictionary<string, float[]> samples, float gain, Func<double>? clock = null)
 {
     internal PrototypeSynth? Prototype;
+    internal SpeakerPcm? Speaker;
     public bool CatchUpToWallClock {get;set;}=true;
     readonly object gate = new();
     readonly Func<double> readClock = clock ?? (() => Files.Now);
@@ -329,6 +334,7 @@ sealed class Mixer(IDictionary<string, float[]> samples, float gain, Func<double
         for(int i=0;i<frames;i++)if(Math.Max(Math.Abs(output[i*4+2]),Math.Abs(output[i*4+3]))>.004f){foreignActive=true;break;}
         if(foreignActive)Volatile.Write(ref lastAudible,now??readClock());
         Prototype?.Mix(output, frames, now ?? readClock(),foreignActive);
+        Speaker?.Mix(output,frames,now??readClock());
         for (int i = 0; i < output.Length; i++) output[i] = Math.Clamp(output[i], -.85f, .85f);
     }
 }

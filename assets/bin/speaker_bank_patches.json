@@ -1,0 +1,303 @@
+{
+ "version": "3.23.0",
+ "note": "PC speaker-tree actor mixer Volume -96 dB -> PS5 authored value; game data is extracted from the local PAK at install time, never shipped.",
+ "banks": [
+  {
+   "path": "natives/stm/sound/wwise/hit_cmn.sbnk.1.x64",
+   "original_sha256": "c57edc07130643a494d8c40daccf5b6c59e06b09f4a73c97b0a0417353ec02fe",
+   "patched_sha256": "3fd2df9d288545ebb71f87437b46e52e59ca42b7ff47abfc3eb293804477001d",
+   "patches": [
+    {
+     "mixer": 682063928,
+     "offset": 11677807,
+     "from": -96.0,
+     "to": -9.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/pl000_shell.sbnk.1.x64",
+   "original_sha256": "bcf1337edbb581934a7623fa19d2f72de112eb94b254f1d4ed47ec9905655252",
+   "patched_sha256": "d5507b400985a2c8a0448a8b008966609c89337e420f4c714c32db2874ff6a9c",
+   "patches": [
+    {
+     "mixer": 842062784,
+     "offset": 2913922,
+     "from": -96.0,
+     "to": -9.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/pl_cmn_efx.sbnk.1.x64",
+   "original_sha256": "360b42fd1861823f84feca015a6766ddf8ddadfce16389de1632f404d24b2f1b",
+   "patched_sha256": "c5e24f1d85ae176bb70ab1ce5b42a9bb7a9ed17ff0bcf8a657ae7616be47373d",
+   "patches": [
+    {
+     "mixer": 886056753,
+     "offset": 12267234,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/gm800_100_01.sbnk.1.x64",
+   "original_sha256": "ae440ff3ac055879cc02165b855c586193f57d277b7a7e4196d5b21518c1a015",
+   "patched_sha256": "e24bb1c85598df99433c2f4799fdab2539530dc02da361fc6139d0ca5c1ebea6",
+   "patches": [
+    {
+     "mixer": 331185510,
+     "offset": 407379,
+     "from": -96.0,
+     "to": -12.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/item_cmn.sbnk.1.x64",
+   "original_sha256": "ef715b24082c6eb4a2d15ca2bfbf422604aa8664964e2c22dead9e50eb87a81f",
+   "patched_sha256": "9c1cf73ded64c84fa54f6f5150b0d82ec2f1a2835e4cc64e0ac8efb103d5f0a4",
+   "patches": [
+    {
+     "mixer": 320429567,
+     "offset": 100309,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/gui_cmn.sbnk.1.x64",
+   "original_sha256": "4db2f7ccea91674943de131ce8050a3a5eeb8a6424375092d30ae33fd25215fe",
+   "patched_sha256": "72de3e6cd8b7ccb60e073696a2dc50daf17183ae3c49d24d2fbceac910d9bd7f",
+   "patches": [
+    {
+     "mixer": 10011683,
+     "offset": 5981701,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 29569214,
+     "offset": 5981979,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 150526390,
+     "offset": 5983029,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 381982106,
+     "offset": 5985944,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 462754064,
+     "offset": 5986893,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 503480809,
+     "offset": 5987664,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 524957368,
+     "offset": 5988219,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 662509329,
+     "offset": 5990419,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 796590060,
+     "offset": 5991861,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 800367967,
+     "offset": 5992346,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 810244990,
+     "offset": 5992675,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 856304220,
+     "offset": 5993298,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 864270230,
+     "offset": 5993643,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 890772323,
+     "offset": 5994141,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 898598473,
+     "offset": 5994306,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 930276788,
+     "offset": 5995019,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 971552932,
+     "offset": 5996020,
+     "from": -96.0,
+     "to": 0.0
+    },
+    {
+     "mixer": 991146567,
+     "offset": 5996426,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.ja",
+   "original_sha256": "dd9e289e344bc83eb0863b9e0253a676f39112f93ebedef998c0ad89d1af781b",
+   "patched_sha256": "13e8ad63832bfdef787d5f4f28e9e10fda544e7e2634729ef6aeedc5f60220d8",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 75278,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.en",
+   "original_sha256": "302eda448e914e516c461743ba9d0749e91dc7f0ec5b9364f3c2bd7ef8d74078",
+   "patched_sha256": "7177524f29cbddaaf228400fd7bbfaf7af2e0546282a9a91649a536f0d7db598",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 75319,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.fr",
+   "original_sha256": "c22d368864b0286ba2ed2d8fcf2ee7f618019f41372b53a77450d08da41f07dc",
+   "patched_sha256": "64bebf15367c6f97205171e8044a2c21b615d629c8ae64a0628b0e894694d870",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 76098,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.de",
+   "original_sha256": "bb89d15a12452a94e91730d67bd6f3654964ccd06035162658093093ed14cce7",
+   "patched_sha256": "59d45740b10367eaae84f66a947cf68deeddedd2e4a99f72ab4894f6a55dd9b8",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 74726,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.es",
+   "original_sha256": "36d468d7d13c1b4a12f29cb3443313c6f105c6f4bb683a99639222678a16ff79",
+   "patched_sha256": "79dfb030792043d62026483ca6e34e7e90c1ad943234e5f371e558565a2e645f",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 76961,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.it",
+   "original_sha256": "23c8c38140f057a25b42d57f8a904de85216c9f6cd7bbb7030749d433dc40016",
+   "patched_sha256": "d137f655f84ca5bc47d35f85da44117239d338b10a9b8b6543b5328bab5da036",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 76590,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.zhcn",
+   "original_sha256": "e6fa90bf939d704a839a6d04e9b837403a913a356d449c94443ec63af70f2548",
+   "patched_sha256": "d33426b51b327d21851594e193e0a3592ce52faefa543155a6a0e3cfad7f8123",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 75481,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.ptbr",
+   "original_sha256": "ed7201769f670a43b0647fec4a103a4b2337d21a9a6807efb8f6d3d0f4eb7b4e",
+   "patched_sha256": "13113fcbfdf9da6edb445e1fc9abad38de89f953a5c1ce5e2965ea1645f3f257",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 77152,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  },
+  {
+   "path": "natives/stm/sound/wwise/nos002_00_20_dialogue.sbnk.1.x64.ru",
+   "original_sha256": "40a4d17bd004329ead2b147b2eee265afb882033619c88501d0720ae33fb9dab",
+   "patched_sha256": "10f0f790f11eced10fd85823731048f024f6a8d4b50dda43a31d5ff132131517",
+   "patches": [
+    {
+     "mixer": 1045133293,
+     "offset": 76944,
+     "from": -96.0,
+     "to": 0.0
+    }
+   ]
+  }
+ ]
+}

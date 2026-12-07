@@ -22,13 +22,13 @@ static class PrototypeHost
         BladeLockFriction=root["blade_lock_friction"]?.GetValue<bool>() ?? true;
         BoostEmbers=root["boost_embers"]?.GetValue<bool>() ?? true;
         string original = root["original_mod"]?.GetValue<string>() ?? throw new InvalidDataException("original_mod is required");
-        PreparedWaves.ReadOnlyCachePath = Path.Combine(original, "data", "waves");
+        PreparedWaves.ReadOnlyCachePath = Automation.Arg(args,"--wave-cache") ?? Path.Combine(original, "data", "waves");
         if (!File.Exists(Path.Combine(PreparedWaves.ReadOnlyCachePath, "index.json"))) throw new InvalidDataException("Run the original mod setup first");
         if (Files.GameRunning() != true) throw new InvalidOperationException("Steam에서 게임을 먼저 실행하세요. 기존 Start-Mod 콘솔은 실행하지 마세요.");
         UserProfiles.Load();
         Console.WriteLine(SheatheRuntime.Enabled?"납도 자동 재생: 검증된 이벤트 연결 사용":"납도 자동 재생: 신호 확인 전 비활성. 이번 기록에서 납도 음원·무기 상태와 기염 타이머를 확인합니다.");
         Enabled = true;
-        Console.WriteLine(PlayMode?"플레이 모드 v3.20.0: 상세 진단 기록을 끄고 종료할 때까지 실행합니다.":"인게임 통합 테스트 v3.20.0: 패링 접촉 좌표 후보 수집·화면 방향 체험. 일격 승인 강도 유지.");
+        Console.WriteLine(args.Contains("--engine-speaker")?"엔진 스피커 통합 시험 v3.22.0: 게임 엔진 선택 유지 · 기존 승인 햅틱 유지.":args.Contains("--speaker")?"USB 스피커 통합 테스트 v3.21.2: PS5 원음 이벤트 대응 · 기존 승인 햅틱 유지.":PlayMode?"플레이 모드 v3.20.0: 상세 진단 기록을 끄고 종료할 때까지 실행합니다.":"인게임 통합 테스트 v3.20.0: 패링 접촉 좌표 후보 수집·화면 방향 체험. 일격 승인 강도 유지.");
         Console.WriteLine("기존 Start-Mod, 다른 시제품, 비교 도구는 종료하세요. 동작 순서를 외울 필요는 없습니다.");
         int result = Bridge.Run(args);
         Console.WriteLine("프로그램을 종료하고 진동을 중지했습니다.");
