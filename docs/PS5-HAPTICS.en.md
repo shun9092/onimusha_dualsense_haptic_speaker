@@ -21,7 +21,12 @@ Instead of the blocked path, this mod renders the same sounds with the PS5 level
 
 - **Adaptive triggers (L2/R2 resistance)** use identical data on PS5 and PC, so there is nothing to choose; they always work.
 - **Only the 112 both-version feedbacks are a choice.** They default to PC.
-- **Feedback that exists in only one version is fixed to it and always applied.** The 61 PS5-only feedbacks are added by default from 3.24.2. The window shows them as "PS5 · always on" / "PC · always on", and you can try them.
+- **Feedback that exists in only one version has an on/off switch (3.24.3, on by default).** When on, the 61 PS5-only feedbacks are added on top of the PC mod, and PC-only feedback (sheathing included) plays from the PC mod. Off silences just that feedback. You can try them.
+- **PS5 menu / UI, 43 feedbacks (fixed in 3.24.3):** the PS5 version puts menu haptics on separate sounds the PC game never plays, so up to 3.24.2 choosing PS5 made menus silent. Such feedback now cycles through its PS5 waves.
+- **Sustained loops (3.24.4):** PS5 Kien/skill 01 (one sound, infinite loop) and 31 (six short sounds, continuous random) repeat until the game posts their Stop events. They rest while paused and resume, with a 5-minute safety limit. "Fired together with" in the window shows when they happen.
+- **PS5 gaps (3.24.4):** a branch the PS5 source leaves without vibration is filled with the PC feedback. With PS5 chosen, your technique effects (issen/dead-heat cuts, blade flick, blade clash, contact sounds during a defense) keep the PC feedback. Since 3.24.6 the deflect and parry sounds themselves follow your choice.
+- **Live changes (3.24.4, refined in 3.24.5):** switch changes apply in game at once, and the window shows "Applied in the game" once the game side has read them. ▶ Try vibrates even while the game is paused or the window is in front.
+- **Alt+Tab (3.24.5):** feedback arriving within 0.6 s of a window switch (such as the game's pause-menu sound) does not reach the actuators or the speaker.
 
 ![Haptic versions](images/versions-en.png)
 
@@ -39,7 +44,7 @@ Rows such as "Slash contact 01" are numbered because the game data has no names 
 
 1. Open the version window during play (windowed mode recommended) and click **Reset**.
 2. Hit the same enemy a few times with the same move.
-3. The rows whose count went up (highlighted yellow) are that feedback. **Show only what fired** narrows the list.
+3. The rows whose count went up (highlighted yellow) are that feedback. **Fired in game only** narrows the list.
 4. Click the name to rename it, e.g. "Heavy slash - normal enemy". Clear it to restore the original name.
 
 - Counts restart when the game is launched again.

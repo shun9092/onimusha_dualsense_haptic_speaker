@@ -10,7 +10,7 @@
 
 - **Haptics & adaptive triggers:** tuned vibration and L2/R2 resistance for parry, deflect, guard, Issen, sheathing, Ki/Kien, soul absorption, bow and more.
 - **DualSense speaker:** the sounds the PS5 version plays through the controller speaker also play through the controller speaker on PC: parry, guard, deflect, slashes, soul absorption, Kien, menus/UI, items and more.
-- **Per-feedback PC / PS5 choice:** for the 112 feedbacks that exist in both versions, choose the PC mod feel or the original PS5 feel one by one. Feedback that exists in only one version is fixed to it and always applied (61 PS5-only: sustained Kien/skill rumble, soul absorption, items, menus… / about 280 PC-only: guard, swings, footsteps…). Try each sample on the controller before choosing.
+- **Per-feedback PC / PS5 choice:** for the 112 feedbacks that exist in both versions, choose the PC mod feel or the original PS5 feel one by one. Feedback that exists in only one version has a simple on/off switch, on by default (61 PS5-only: sustained Kien/skill rumble, soul absorption, items, menus… / about 280 PC-only: guard, swings, footsteps, sheathing…). Try each sample on the controller before choosing.
 - **English / Korean UI:** the manager can be switched between English and Korean (link at the right of the window).
 - **Auto start:** install once and it starts automatically whenever you launch the game from Steam. The manager window lets you turn it off/on or remove it completely.
 
@@ -36,18 +36,24 @@ The window follows the Windows display language on first run (Korean → Korean,
 | Install / Update | First install or update to a new version (game must be closed) |
 | Launch game | Launches the game through Steam |
 | Stop / Resume haptics | Pauses or resumes output for the current game session only |
-| Turn auto-start off / on | Off removes every file added to the game and restores settings; On reinstalls instantly from the kept copy (game must be closed) |
+| Auto-start off / on | Off removes every file added to the game and restores settings; On reinstalls instantly from the kept copy (game must be closed) |
 | Uninstall | Restores the original files/settings and **deletes everything this program installed** (scripts, plugins, speaker sound files, audio cache, settings, logs). Other mods and original game files are untouched. Installing again is a clean install |
-| DualSense speaker / Vol. | Speaker on/off and volume (0–100%). Changing it during play restarts the output so it applies immediately |
-| Haptic versions… | Opens the window below to pick PC or PS5 per feedback |
+| DualSense speaker | Speaker volume (0–100%, default 50%). **0% turns the speaker off.** Changing it during play restarts the output so it applies immediately |
+| Vibration strength | Scales every vibration at once (0–100%). **50% is the default**; applies at once, even in game. The output ceiling stays, so at 100% strong vibrations may not get stronger |
+| Haptic versions | Opens the window below to pick PC or PS5, on/off and strength per feedback |
 
 ### Haptic versions window
 
 ![Haptic versions](docs/images/versions-en.png)
 
 - **Both PC and PS5 (112):** switch left = PC mod, right = PS5. Everything starts as PC.
-- **PS5 only / PC only:** one version, so it is fixed and always applied. Adaptive triggers always apply too.
-- **▶ Try:** for both-version feedback, plays PS5 then PC and shows which one is playing (game closed, USB).
+- **PS5 only / PC only:** one version only, so the switch is just **on/off** (on by default). PC mod basics such as sheathing and Kien activation (sparks) can be switched off here too. Adaptive triggers are unchanged.
+- **Strength:** every row has a strength bar. 50% is the default; drag it or use the mouse wheel, double-click returns to 50%. **All 50%** resets them all.
+- **About:** each row's **About** button shows what the feedback is, when it fires and how often it vibrated in game. The full list is in [Feedback list](docs/FEEDBACK-LIST.en.md).
+- **Window size:** resizable in every direction. Esc closes it.
+- **Live in game:** change switches while the game runs and they apply at once; no restart needed.
+- **▶ Try:** for both-version feedback, plays PS5 then PC and shows which one is playing. Works while the game runs too, even paused (USB), at the strength you set.
+- **What really vibrated:** each row shows "N times → M felt"; hover it for why it did not vibrate and what fired together with it. Zero felt is shown in red.
 - **In-game counts:** each row shows how many times it fired this run and when; rows that just went up turn yellow. **Reset** → use the same move a few times → the rows that went up are that move. Click a name to rename it.
 - Click a group title to expand or collapse it. Single-version groups start collapsed.
 

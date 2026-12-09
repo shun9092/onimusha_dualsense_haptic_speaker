@@ -29,6 +29,7 @@ static class Program
                 case "ps5-haptics-check": return Ps5Haptics.Check();
                 case "haptic-choice-preview": return HapticChoicePreview.Run(args);
                 case "ps5-haptics-coverage": return Ps5Haptics.Coverage(args[1],args[2]);
+                case "ps5-live-replay": return Ps5Haptics.LiveReplay(args[1],args[2],args[3]);
                 case "speaker-bank-check": return SpeakerBanks.Check();
                 case "outside-launch-check": return OutsideLaunch.Check();
                 case "outside-launch-fixture": return OutsideLaunch.Fixture(args);

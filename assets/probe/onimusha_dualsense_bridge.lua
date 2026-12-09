@@ -1,4 +1,4 @@
--- Onimusha DualSense bridge 1.3.1. Sound-derived haptics and adaptive triggers.
+-- Onimusha DualSense bridge 1.3.2. Sound-derived haptics and adaptive triggers.
 local path = 'onimusha_dualsense_bridge.json'
 local enabled, frames, sequence, event_id = true, 0, 0, 0
 local candidate, checking, events, errors = -1, false, {}, {}
@@ -338,6 +338,8 @@ extra_hook('soundlib.SoundManager','postRequestInfo',function(args)
     if not info then return end
     local event_id=tostring(info:call('get_EventId'))
     local route=sound_routes[event_id]
+    -- 1.3.2: Stop events of looping PS5 effects end the loop even while paused or in a menu.
+    if route and route.family=='ps5_stop' then emit('ps5_stop',route.stops); return end
     if not route and player_sound_object then
         if trace_enabled(defense_kind) then
             if trace_available(defense_kind) then

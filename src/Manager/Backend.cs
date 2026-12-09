@@ -10,7 +10,7 @@ namespace OnimushaManager;
 
 static class Backend
 {
- internal const string Version="3.24.2";
+ internal const string Version="3.26.1";
  internal static string Store=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"OnimushaHaptics");
  internal static string LogPath=>Path.Combine(Store,"setup.log");
  static readonly object logLock=new();
@@ -225,7 +225,7 @@ static class Backend
  }
  // Data files written by each installed component; kept when that component's original (non-ours) file is present.
  static readonly (string Owner,string[] Files)[] DataOwners=[
-  ("reframework/autorun/onimusha_direction_probe.lua",["onimusha_direction_probe.json","onimusha_direction_probe_control.json","onimusha_parry_pose.json"]),
+  ("reframework/autorun/onimusha_direction_probe.lua",["onimusha_direction_probe.json","onimusha_direction_probe_control.json","onimusha_parry_pose.json","onimusha_parry_research.json"]),
   ("reframework/autorun/onimusha_dualsense_bridge.lua",["onimusha_dualsense_bridge.json","onimusha_dualsense_control.json","onimusha_dualsense_routes.json"]),
   ("reframework/autorun/onimusha_haptics_automation.lua",["onimusha_haptics_request.json","onimusha_haptics_status.json"]),
   ("reframework/plugins/OnimushaHapticsLoader.dll",["onimusha_haptics_loader_status.json"]),

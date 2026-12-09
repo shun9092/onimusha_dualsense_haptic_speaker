@@ -37,8 +37,8 @@ GitHub 계정의 인증 정보는 저장소에 넣지 않습니다. 토큰 문�
 - 릴리스 설명은 `docs/releases/<태그>.md`를 사용하고, 없으면 변경 이력을 기반으로 생성합니다.
 
 ```powershell
-git tag v3.24.2
-git push origin v3.24.2
+git tag v3.26.1
+git push origin v3.26.1
 ```
 
 버전 업데이트 시 `Backend.Version`, Manager의 csproj 버전, payload 버전 및 변경 이력을 함께 갱신하세요. 다른 태그를 이미 공개한 커밋에 덮어쓰지 말고 새로운 버전을 사용하세요. Actions 탭에서 빌드 로그와 결과를 확인할 수 있습니다.

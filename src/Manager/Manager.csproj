@@ -4,7 +4,7 @@
   <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RuntimeIdentifier>win-x64</RuntimeIdentifier>
   <SelfContained>true</SelfContained><PublishSingleFile>true</PublishSingleFile><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   <EnableCompressionInSingleFile Condition="'$(SelfContained)' == 'true'">true</EnableCompressionInSingleFile><PublishTrimmed>false</PublishTrimmed><DebugType>none</DebugType>
-  <AssemblyName>Onimusha-Haptics</AssemblyName><Version>3.20.0</Version><ApplicationManifest>app.manifest</ApplicationManifest>
+  <AssemblyName>Onimusha-Haptics</AssemblyName><Version>3.20.0</Version><ApplicationManifest>app.manifest</ApplicationManifest><ApplicationIcon>app.ico</ApplicationIcon>
   <DefaultItemExcludes>$(DefaultItemExcludes);payload-bin/**;payload-bin-lite/**;stage/**;publish/**</DefaultItemExcludes>
  </PropertyGroup>
  <ItemGroup><EmbeddedResource Include="payload.zip" LogicalName="Payload.zip" /></ItemGroup>

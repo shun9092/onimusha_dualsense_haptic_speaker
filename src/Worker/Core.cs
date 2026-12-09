@@ -208,6 +208,8 @@ sealed class Mixer(IDictionary<string, float[]> samples, float gain, Func<double
 {
     internal PrototypeSynth? Prototype;
     internal SpeakerPcm? Speaker;
+    // 3.25.0: overall haptic strength from the manager (50% = 1.0 = the approved level); the ±.85 output ceiling stays.
+    public float Strength {get;set;}=1;
     public bool CatchUpToWallClock {get;set;}=true;
     readonly object gate = new();
     readonly Func<double> readClock = clock ?? (() => Files.Now);
@@ -239,6 +241,68 @@ sealed class Mixer(IDictionary<string, float[]> samples, float gain, Func<double
             // Advance only a quiet prefix. Never cut an existing impact.
             if (data.Take(skip * 2).Any(v => Math.Abs(v) >= .01f)) skip = 0;
             voices.Add((id, data, (skip - delay) * 2, level, readClock() + (delay - skip) / 48000.0));if(StaggerFinisher.IsContactSample(id))StaggerFinisher.AuditStart(); return true;
+        }
+    }
+    // 3.24.4 extra voices: looping PS5 effects and in-game previews. They are not part of the feedback
+    // queue, so Stop()/StopGameplay() (used when one feedback replaces another) leave them alone.
+    sealed class ExtraVoice(float[][] parts, int[] ends, float level, bool loop)
+    {
+        public readonly float[][] Parts = parts; public readonly int[] Ends = ends; public readonly float Level = level; public readonly bool Loop = loop;
+        public float[]? Data; public int Part, Pos; public int FadeLeft = -1, FadeTotal;
+    }
+    readonly Dictionary<string, ExtraVoice> extras = new(StringComparer.Ordinal);
+    readonly Random extraRandom = new();
+    // loopTailFrames: frames dropped from the end of a part that was rendered with a fade-out (3 s cap), so a loop does not dip.
+    public bool PlayExtra(string key, string[] parts, float level, bool loop, int loopTailFrames = 0)
+    {
+        // Every part is loaded here, never on the audio thread.
+        var loaded = parts.Select(p => samples.TryGetValue(p, out var d) && d.Length >= 2 ? d : null).OfType<float[]>().ToArray();
+        if (loaded.Length == 0) return false;
+        var ends = loaded.Select(d => loop && d.Length / 2 > loopTailFrames * 3 ? d.Length / 2 - loopTailFrames : d.Length / 2).ToArray();
+        lock (gate) { extras[key] = new ExtraVoice(loaded, ends, level, loop) { Data = loaded[0] }; }
+        return true;
+    }
+    readonly Dictionary<string, bool> silent = new(StringComparer.Ordinal);
+    public bool IsSilent(string id)
+    {
+        lock (silent) if (silent.TryGetValue(id, out bool known)) return known;
+        bool result = !samples.TryGetValue(id, out var d) || !d.Any(v => Math.Abs(v) > 1e-4f);
+        lock (silent) silent[id] = result; return result;
+    }
+    public int SampleFrames(string id) => samples.TryGetValue(id, out var d) ? d.Length / 2 : 0;
+    public bool ExtraPlaying(string key) { lock (gate) return extras.ContainsKey(key); }
+    public bool ExtrasActive { get { lock (gate) return extras.Count > 0; } }
+    public void StopExtra(string key, double fadeSeconds = 0)
+    {
+        lock (gate)
+        {
+            if (!extras.TryGetValue(key, out var v)) return;
+            if (fadeSeconds <= 0) { extras.Remove(key); return; }
+            if (v.FadeLeft < 0) { v.FadeTotal = v.FadeLeft = Math.Max(1, (int)(fadeSeconds * 48000)); }
+        }
+    }
+    public void StopExtras(string prefix) { lock (gate) foreach (var k in extras.Keys.Where(k => k.StartsWith(prefix, StringComparison.Ordinal)).ToList()) extras.Remove(k); }
+    void MixExtras(float[] output, int frames)
+    {
+        foreach (var (key, v) in extras.ToList())
+        {
+            int f = 0;
+            while (f < frames && v.Data != null)
+            {
+                int pos = v.Pos;
+                if (pos >= v.Ends[v.Part])
+                {
+                    if (!v.Loop) { extras.Remove(key); break; }
+                    // Next round of the loop; a container with several sounds picks a different one, as Wwise random does.
+                    int next = v.Parts.Length > 1 ? (v.Part + 1 + extraRandom.Next(v.Parts.Length - 1)) % v.Parts.Length : v.Part;
+                    v.Part = next; v.Data = v.Parts[next]; v.Pos = 0; continue;
+                }
+                float fade = 1;
+                if (v.FadeLeft >= 0) { if (v.FadeLeft == 0) { extras.Remove(key); break; } fade = v.FadeLeft / (float)v.FadeTotal; v.FadeLeft--; }
+                float level = (gain*Strength) * v.Level * fade;
+                output[f * 4 + 2] += v.Data[pos * 2] * level; output[f * 4 + 3] += v.Data[pos * 2 + 1] * level;
+                v.Pos++; f++;
+            }
         }
     }
     public void Stop(string reason="mixer_stop") { lock (gate){foreach(var v in voices)if(StaggerFinisher.IsContactSample(v.Id))StaggerFinisher.AuditEnd(reason);voices.Clear();eventParries.Clear();} }
@@ -287,7 +351,7 @@ sealed class Mixer(IDictionary<string, float[]> samples, float gain, Func<double
                 {
                     var direction=ParryKinematics.Texture(now??readClock());
                     for(int f=0;f<frames;f++)
-                    {float value=tactile.Next(UserObservation.Rate,ParryMotion.Target(now??readClock()),direction.Vertical,direction.Twist)*gain*v.Level;var spatial=tactile.SpatialWeights(ParrySpatial.Target(now??readClock()));output[f*4+2]+=value*spatial.Left;output[f*4+3]+=value*spatial.Right;}
+                    {float value=tactile.Next(UserObservation.Rate,ParryMotion.Target(now??readClock()),direction.Vertical,direction.Twist)*(gain*Strength)*v.Level;var spatial=tactile.SpatialWeights(ParrySpatial.Target(now??readClock()));output[f*4+2]+=value*spatial.Left;output[f*4+3]+=value*spatial.Right;}
                     if(tactile.Finished){voices.RemoveAt(i);eventParries.Remove(v.Id);}
                     else voices[i]=(v.Id,v.Data,(int)tactile.Position*2,v.Level,v.StartedAt);
                     continue;
@@ -311,24 +375,25 @@ sealed class Mixer(IDictionary<string, float[]> samples, float gain, Func<double
                 for(int f=0;f<n;f++)
                 {
                     if(step)footstepBlend+=(stepTarget-footstepBlend)*.003f;
-                    float level=gain*v.Level*(step?footstepBlend:1);
+                    float level=(gain*Strength)*v.Level*(step?footstepBlend:1);
                     output[(f+start)*4+2]+=v.Data[pos+f*2]*level;output[(f+start)*4+3]+=v.Data[pos+f*2+1]*level;
                 }
                 if(v.Id.StartsWith(UserImpact.Prefix+"flick:",StringComparison.Ordinal)&&n>0)
                 {
-                    float peak=0;for(int f=0;f<n;f++)peak=Math.Max(peak,Math.Max(Math.Abs(v.Data[pos+f*2]),Math.Abs(v.Data[pos+f*2+1]))*gain*v.Level);
+                    float peak=0;for(int f=0;f<n;f++)peak=Math.Max(peak,Math.Max(Math.Abs(v.Data[pos+f*2]),Math.Abs(v.Data[pos+f*2+1]))*(gain*Strength)*v.Level);
                     FinisherFlick.RecordRender(n,peak);
                 }
                 if(StaggerFinisher.IsContactSample(v.Id)&&n>0)
                 {
                     float peak=0;double energy=0;
-                    for(int f=0;f<n;f++)for(int side=0;side<2;side++){float value=v.Data[pos+f*2+side]*gain*v.Level;peak=Math.Max(peak,Math.Abs(value));energy+=(double)value*value;}
+                    for(int f=0;f<n;f++)for(int side=0;side<2;side++){float value=v.Data[pos+f*2+side]*(gain*Strength)*v.Level;peak=Math.Max(peak,Math.Abs(value));energy+=(double)value*value;}
                     StaggerFinisher.AuditRender(n,peak,energy);
                 }
                 int next = v.Pos + frames * 2;
                 if (next >= v.Data.Length){if(StaggerFinisher.IsContactSample(v.Id))StaggerFinisher.AuditEnd("completed");voices.RemoveAt(i);} else voices[i] = (v.Id, v.Data, next, v.Level, v.StartedAt);
             }
             skippedFrames += skipped;
+            MixExtras(output, frames);
         }
         foreignActive=false;
         for(int i=0;i<frames;i++)if(Math.Max(Math.Abs(output[i*4+2]),Math.Abs(output[i*4+3]))>.004f){foreignActive=true;break;}

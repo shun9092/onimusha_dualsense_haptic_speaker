@@ -221,7 +221,7 @@ sealed class PrototypeController : IDisposable
     {
         if (disposed) return;
         if (now >= nextControl) { nextControl = now + 1; if (!Control(true)) Write(new { type = "control_write_failed" }); }
-        if(!PrototypeHost.PlayMode&&poseStream.Update(data,token,now,allowed&&frame?.PauseKnown==true&&frame.Paused==false&&UserObservation.SwordReady&&(DateTime.UtcNow-reader.LastWriteTimeUtc).TotalSeconds<.4))Write(new{type="parry_pose_update",sequence=poseStream.Sequence,probe_clock=poseStream.ProbeClock,kinematics=ParryKinematics.Status});
+        if(poseStream.Update(data,token,now,allowed&&frame?.PauseKnown==true&&frame.Paused==false&&UserObservation.SwordReady&&(DateTime.UtcNow-reader.LastWriteTimeUtc).TotalSeconds<.4))Write(new{type="parry_pose_update",sequence=poseStream.Sequence,probe_clock=poseStream.ProbeClock,kinematics=ParryKinematics.Status});
         if (now >= nextRead)
         {
             nextRead = now + (PrototypeHost.PlayMode ? .02 : .04);
@@ -229,7 +229,7 @@ sealed class PrototypeController : IDisposable
             {
                 string path = Path.Combine(data, "onimusha_direction_probe.json");
                 var state = reader.ReadChanged(path);
-                if (state != null && (state["probe_version"]?.ToString() is "0.9.0" or "0.10.0" or "0.11.0" or "0.12.0" or "0.13.0" or "0.14.0" or "0.15.0" or "0.16.0" or "0.17.0" or "0.18.0" or "0.19.0" or "0.20.0" or "0.21.0" or "0.22.0" or "0.23.0" or "0.24.0" or "0.25.0" or "0.26.0" or "0.27.0") && state["token"]?.ToString() == token && state["active"]?.GetValue<bool>() == true
+                if (state != null && (state["probe_version"]?.ToString() is "0.9.0" or "0.10.0" or "0.11.0" or "0.12.0" or "0.13.0" or "0.14.0" or "0.15.0" or "0.16.0" or "0.17.0" or "0.18.0" or "0.19.0" or "0.20.0" or "0.21.0" or "0.22.0" or "0.23.0" or "0.24.0" or "0.25.0" or "0.26.0" or "0.27.0" or "0.28.0" or "0.29.0") && state["token"]?.ToString() == token && state["active"]?.GetValue<bool>() == true
                     && (state["simulation_tick_age"]?.GetValue<double>() ?? 1) < .2
                     && ProbeSampleBatch.Latest(state) is JsonObject latest)
                 {
@@ -373,7 +373,7 @@ sealed class PrototypeController : IDisposable
     public void Dispose()
     {
         if (disposed) return;
-        disposed = true; Silence(); Control(false); Write(new { type = "stop",stagger_pcm=StaggerFinisher.OutputAudit, last_sequence = lastLoggedSequence, missing_sequences = missingSequences }); log.Dispose();
+        disposed = true; ParryResearch.Close(); Silence(); Control(false); Write(new { type = "stop",stagger_pcm=StaggerFinisher.OutputAudit, last_sequence = lastLoggedSequence, missing_sequences = missingSequences }); log.Dispose();
     }
 }
 

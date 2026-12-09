@@ -21,5 +21,6 @@
   "parry_rotation_texture": true,
   "stagger_finisher_contact_peak": 0.78,
   "stagger_finisher_contact_gain": 1.5,
-  "parry_motion_direction": true
+  "parry_motion_direction": true,
+  "parry_research": true
 }

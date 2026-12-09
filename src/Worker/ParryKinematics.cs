@@ -44,7 +44,7 @@ static class ParryKinematics
     }
     internal static (double Pan,double Vertical,double Twist,double HandSpeed,double BladeTwist,double WristTwist)? Measure(Pose before,Pose after)
     {
-        double dt=after.Clock-before.Clock;if(dt<.02||dt>.2)return null;
+        double dt=after.Clock-before.Clock;if(dt<.006||dt>.2)return null;
         float length=Vector3.Distance(after.Root,after.Tip);
         // A material midpoint is a motion estimate, never an inferred sliding collision.
         Vector3 point=Vector3.Lerp(after.Root,after.Tip,.55f),oldPoint=Vector3.Lerp(before.Root,before.Tip,.55f);

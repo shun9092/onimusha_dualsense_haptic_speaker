@@ -159,6 +159,7 @@ static class Bridge
     // Keep a margin below the one-second freshness watchdog when a write is delayed.
     const double ControlHeartbeatSeconds = .5;
     const double ControlWatchdogSeconds = 1.0;
+    const double FocusSettleSeconds = .6, AudioHoldSeconds = 1.0;
     const double SoulTriggerPulseSeconds = .22;
     // Only the rift-sealing profile vibrates; the bow keeps its plain resistance.
     const int SpawnerTriggerProfile = 1;
@@ -221,8 +222,13 @@ static class Bridge
         var mixer = new Mixer(samples, config.Gain){CatchUpToWallClock=false,Speaker=speaker?.Pcm};
         if(speaker!=null)Files.Log($"USB controller speaker test enabled: {speaker.EventCount} matched event graphs; independent random rules, incomplete DSP emulation.");
         if (PrototypeHost.Enabled) { DefenseAnchors.Configure(samples, extensions); OriginalHaptics.Load(samples,extensions);SheatheRuntime.Register(extensions);FlickMotion.Register(samples,extensions);StaggerFinisher.Register(samples,extensions); }
-        Ps5Haptics.Load(samples, extensions, Ps5Haptics.Choices(Files.Read(Files.At("config.json"))), config.Gain);
+        var userConfig = Files.Read(Files.At("config.json"));
+        Ps5Haptics.Load(samples, extensions, Ps5Haptics.Choices(userConfig), config.Gain); FeedbackOff.Load(userConfig); FeedbackGain.Load(userConfig); mixer.Strength = FeedbackGain.Master(userConfig);
         using var prototype = PrototypeHost.Enabled ? new PrototypeController(config.Game, mixer) : null;
+        DateTime configStamp = File.GetLastWriteTimeUtc(Files.At("config.json")); double nextConfigCheck = 0;
+        bool lastFocus = false; double focusChanged = 0, audioHoldUntil = double.NegativeInfinity;
+        InGamePreview? preview = null;
+        try { preview = new InGamePreview(new PreviewResolver(samples, config.Gain), mixer); } catch (Exception e) when (ReadableError(e)) { Files.Log("In-game preview unavailable: " + e.Message); }
         var queue = new FeedbackQueue(mixer, extensions, Files.Log);
         var inbox = new Inbox(){DropInitialEvents=SupervisedWorker.Active};
         var reader = new ChangedJsonReader();
@@ -293,6 +299,9 @@ static class Bridge
                     nextProcess = now + 1;
                 }
                 bool focus = Focus.IsGame();
+                // 3.24.5: Alt+Tab pauses the game and its menu sound arrives around the focus switch; ignore events until focus has been steady.
+                if (focus != lastFocus) { lastFocus = focus; focusChanged = Files.Now; if (!focus) { mixer.Stop("focus_lost"); speaker?.Stop(); } }
+                bool focusSteady = focus && Files.Now - focusChanged >= FocusSettleSeconds;
                 try
                 {
                     if ((DateTime.UtcNow - File.GetLastWriteTimeUtc(statePath)).TotalSeconds < .75)
@@ -312,26 +321,32 @@ static class Bridge
                             queue.SetDefense(focus && accepted.Active && state["gameplay_allowed"]?.GetValue<bool>() == true
                                 ? state["defense_kind"]?.GetValue<string>() ?? "none" : "none", now);
                             StaggerFinisher.SetPrimaryState(state["defense_state"]?.GetValue<long>()??0,now,accepted.Active&&focus&&config.Gain>0);
+                            // 3.24.4: a looping PS5 effect must stop even when the Stop event arrives while paused or unfocused.
+                            foreach (var ev in accepted.Events)
+                                if (ev["kind"]?.ToString() == "ps5_stop") Ps5Loops.StopEvent(ev["id"]!.ToString(), mixer);
                             if (focus && config.Gain > 0)
                                 foreach (var ev in accepted.Events)
                                 {
                                     string kind = ev["kind"]!.GetValue<string>();
-                                    if (kind == "stop") {queue.Clear();SheatheRuntime.Cancel();speaker?.Stop();}
+                                    if (kind == "stop") {queue.Clear();Ps5Loops.Clear(mixer);SheatheRuntime.Cancel();speaker?.Stop();}
                                     else if (kind == "defense_stop") queue.StopParry(ev["id"]!.ToString());
                                     else if (kind == "extended")
                                     {
                                         string id = ev["id"]!.ToString();
+                                        if (Ps5Loops.StopRoute(id, mixer)) continue; // older Lua: the Stop route arrives as an extended event
                                         bool allowed = id.StartsWith("ui_", StringComparison.Ordinal)
                                             ? accepted.UiAllowed : accepted.Active && state["gameplay_allowed"]?.GetValue<bool>() == true;
                                         prototype?.ObserveBaseEvent(ev, allowed, state["defense_kind"]?.ToString() ?? "none");
+                                        if (allowed && !focusSteady) { FeedbackSeen.Note(id, DateTimeOffset.Now); FeedbackSeen.Skipped(id, "focus_change"); allowed = false; }
                                         if (allowed)
                                         {
                                             double eventTime = now - Inbox.EventAge(state, ev, accepted.SnapshotAge);
                                             speaker?.Observe(id,ev["switches"],eventTime,now,allowed);
                                             if (ev["defense_kind"] is JsonNode defense) queue.SetDefense(defense.GetValue<string>(), now);
-                                            if(SheatheRuntime.Event(id,now)){Files.Log($"Sheathe event {id} seq={ev["seq"]}");continue;}
+                                            if(id=="user_sheathe_start")FeedbackSeen.Note("sheathe",DateTimeOffset.Now);if(SheatheRuntime.Event(id,now)){Files.Log($"Sheathe event {id} seq={ev["seq"]}");continue;}
                                             if(extensions.Available.TryGetValue(id,out var interrupt)&&interrupt.Kind is "attack" or "contact" or "parry" or "deflect" or "guard" or "damage" or "dodge")SheatheRuntime.Cancel();
                                             FeedbackSeen.Note(id, DateTimeOffset.Now);
+                                            if (FeedbackOff.Has(id)) { FeedbackSeen.Skipped(id, "off"); continue; } // switched off in the version window
                                             if (id == "soul") soulPulseUntil = eventTime + SoulTriggerPulseSeconds;
                                             queue.Extended(id, ev["seq"]!.GetValue<long>(), ev["frame"]!.GetValue<long>(), eventTime, ev["switches"], ev["technique"]?.GetValue<string>() ?? "", ev["defense_kind"]?.GetValue<string>());
                                         }
@@ -366,6 +381,7 @@ static class Bridge
                 }
                 if (prototype?.TakeFallback(now, gameplay && !prototype.ReplacesBaseOutput) is { } fallback)
                 {
+                    FeedbackSeen.Note("prototype_" + fallback.Kind + "_fallback", DateTimeOffset.Now); // counted on its sound's row (3.24.6)
                     queue.Extended("prototype_" + fallback.Kind + "_fallback", -fallback.Sequence, fallback.Frame, now,
                         defenseKind: fallback.Kind);
                 }
@@ -375,6 +391,25 @@ static class Bridge
                     queue.Extended(FlickMotion.EventId,-cleanup.Sequence,cleanup.Sequence,now,technique:"flick_motion");
                 }
                 queue.Dispatch(state?["legacy_suppressed"]?.GetValue<bool>() == true, Files.Now);
+                Ps5Loops.Tick(Files.Now, mixer, gameplay && config.Gain > 0 && soundOutputAvailable);
+                preview?.Tick(Files.Now);
+                if (Files.Now >= nextConfigCheck)
+                {
+                    // 3.24.4: the version window saves while the game runs; apply PC/PS5 choices and on/off without a restart.
+                    nextConfigCheck = Files.Now + .3;
+                    try
+                    {
+                        var stamp = File.GetLastWriteTimeUtc(Files.At("config.json"));
+                        if (stamp != configStamp)
+                        {
+                            configStamp = stamp; var fresh = Files.Read(Files.At("config.json"));
+                            Ps5Haptics.Load(samples, extensions, Ps5Haptics.Choices(fresh), config.Gain); FeedbackOff.Load(fresh); FeedbackGain.Load(fresh); mixer.Strength = FeedbackGain.Master(fresh);
+                            Files.Log($"Haptic choices applied live: PS5 shared={Ps5Haptics.SharedEvents}, off={FeedbackOff.Count}, strength={mixer.Strength * 50:0}%, adjusted={FeedbackGain.Count}");
+                            Files.Atomic(Files.Data("live_applied.json"), new { config_written = stamp.ToString("o"), applied = DateTimeOffset.Now.ToString("o"), ps5_shared = Ps5Haptics.SharedEvents, off = FeedbackOff.Count, strength = (int)Math.Round(mixer.Strength * 50), adjusted = FeedbackGain.Count });
+                        }
+                    }
+                    catch (Exception e) when (ReadableError(e)) { Files.Log("Live haptic choice reload skipped: " + e.Message); }
+                }
                 if (prototype?.ReplacesBaseOutput == true) queue.Clear("prototype_replaces_base");
                 bool suppress = soundOutputAvailable && (queue.RequiresSuppression(gameplay, uiAllowed, now) || prototype?.OwnsOutput == true);
                 // Sink recovery must disable Lua's pre-suppression promptly,
@@ -419,7 +454,11 @@ static class Bridge
                 // The physical trigger travel determines when resistance is felt.
                 left = SelectLeftTrigger(config, gameplay, nativeOwnsLeft, now, lastControl,
                     soulPulseUntil, left, soulVibration, gauntletOutput);
-                hid.TrySend(Protocol.Report(right, left, suppress,speaker==null&&engineSpeaker==null?null:soundOutputAvailable&&outputs.Route==RuntimeOutputRoute.Audio&&(gameplay||uiAllowed)?ControllerSpeaker.HardwareVolume:(byte)0), now);
+                // 3.24.5: an in-game sample or PS5 loop plays as an extra voice; keep the controller in audio-haptic mode while it sounds (paused or not).
+                bool extrasAudible = soundOutputAvailable && mixer.ExtrasActive;
+                if (extrasAudible) audioHoldUntil = now + AudioHoldSeconds;
+                bool audioMode = suppress || extrasAudible || (soundOutputAvailable && now < audioHoldUntil);
+                hid.TrySend(Protocol.Report(right, left, audioMode,speaker==null&&engineSpeaker==null?null:soundOutputAvailable&&outputs.Route==RuntimeOutputRoute.Audio&&(gameplay||uiAllowed)?ControllerSpeaker.HardwareVolume:(byte)0), now);
                 if (now - lastStatus > 2)
                 {
                     Files.Log($"L2 input known={l2Known} analog={leftTriggerInput.Analog} held={l2Held} status={leftTriggerInput.Status}; gauntlet=non-vibrating resistance");

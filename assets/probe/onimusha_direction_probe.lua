@@ -1,4 +1,4 @@
--- Directional haptics discovery probe 0.27.0. Bounded incoming contact geometry candidates.
+-- Directional haptics discovery probe 0.29.0. Per-frame parry pose and opponent/strength research (parry target info, real damage hooks). Bounded incoming contact geometry candidates.
 -- Reads field data and known player/engine accessors only. No effect output.
 local PREFIX = 'onimusha_direction_probe'
 local frame, sequence, next_control, next_sample, next_write = 0, 0, 0, 0, 0
@@ -23,6 +23,15 @@ local weapon_sound_events,weapon_sound_seq={},0
 local next_player_rig,player_rig_cache=0,nil
 local rig_signature,rig_indices,rig_names=nil,{},{}
 local HEARTBEAT_TIMEOUT = 10
+-- 0.28.0 research state: per-frame defense pose ring and bounded research events.
+local research_events,research_seq,research_once={},0,{}
+local fast_frames,fast_seq,next_fast,fast_was_active=0,0,0,false
+fast_frames={}
+local player_character_type=nil
+local target_sig,target_joint_idx=nil,{}
+local enemy_weapon_retry={}
+local last_attacker=nil
+local next_incoming_research=0
 local function now() return os.clock() end
 local function attempt(label, f)
     local ok, result = pcall(f)
@@ -569,7 +578,7 @@ end
 local function publish()
     local publish_began=now()
     sequence=sequence+1
-    local data={format=8,probe_version='0.27.0',token=token,seq=sequence,active=active,
+    local data={format=8,probe_version='0.29.0',token=token,seq=sequence,active=active,
         clock=now(),wall_time=os.time(),performance=performance,samples=samples,sample_count=sample_count,errors=errors,
         hook_events=hook_events,hook_counts=hook_counts,hook_status=hook_status,weapon_sound_events=weapon_sound_events,
         render_ticks=render_ticks,last_simulation_clock=last_sim_clock,simulation_tick_age=now()-last_sim_clock,
@@ -593,6 +602,348 @@ local function publish()
         if ok then schema_dirty=false end
     end
 end
+
+-- ===== 0.28.0 parry research helpers (read-only field/getter access) =====
+local function research(kind,data)
+    if not active then return end
+    research_seq=research_seq+1
+    data=data or {};data.kind=kind;data.seq=research_seq;data.clock=now();data.frame=frame
+    research_events[#research_events+1]=data
+    if #research_events>24 then table.remove(research_events,1) end
+    attempt('write_research',function() return json.dump_file('onimusha_parry_research.json',{format=1,probe_version='0.29.0',token=token,events=research_events},-1) end)
+end
+local function numeric_fields(obj,limit)
+    if not obj then return nil end
+    local td=obj:get_type_definition();if not td then return nil end
+    local out={type=td:get_full_name(),values={},refs={}};local n=0
+    for _=1,5 do
+        if not td then break end
+        for _,field in ipairs(td:get_fields()) do
+            if n>=limit then out.truncated=true;return out end
+            if not field:is_static() then
+                n=n+1
+                local key=td:get_full_name()..'.'..field:get_name();local ft=field:get_type():get_full_name()
+                local value=attempt('rf:'..key,function() return field:get_data(obj) end)
+                if type(value)=='boolean' or finite(value) then out.values[key]=value
+                elseif value~=nil and (ft=='via.vec3' or ft=='via.vec4') then out.values[key]=attempt('rv:'..key,function() return vector(value) end)
+                elseif value~=nil and #out.refs<32 then
+                    attempt('rr:'..key,function() out.refs[#out.refs+1]={field=key,type=ft,address=value.get_address and tostring(value:get_address()) or nil} end)
+                end
+            end
+        end
+        td=td:get_parent_type()
+    end
+    return out
+end
+local function method_names(typename,words)
+    local td=sdk.find_type_definition(typename);local out={}
+    for _=1,5 do
+        if not td then break end
+        for _,m in ipairs(td:get_methods()) do
+            local n=m:get_name();local l=n:lower()
+            for _,w in ipairs(words) do if l:find(w,1,true) then out[#out+1]=td:get_full_name()..'.'..n..'('..m:get_num_params()..')';break end end
+            if #out>=200 then return out end
+        end
+        td=td:get_parent_type()
+    end
+    return out
+end
+local function type_chain(obj)
+    local out={};local td=obj and obj:get_type_definition()
+    for _=1,8 do if not td then break end;out[#out+1]=td:get_full_name();td=td:get_parent_type() end
+    return out
+end
+local function game_object_of(obj)
+    if not obj then return nil end
+    local td=obj:get_type_definition();local name=td and td:get_full_name() or ''
+    if name=='via.GameObject' then return obj end
+    if td and td:get_method('get_GameObject') then local go=obj:call('get_GameObject');if go then return go end end
+    for _,f in ipairs({'<GameObject>k__BackingField','_GameObject','<Character>k__BackingField','_Character','<Owner>k__BackingField','_Owner','<Target>k__BackingField','_Target','<OwnerCharacter>k__BackingField'}) do
+        local v=attempt('go_field:'..f,function() return obj:get_field(f) end)
+        if v and type(v)=='userdata' and v.get_type_definition then
+            local vt=v:get_type_definition()
+            if vt and vt:get_full_name()=='via.GameObject' then return v end
+            if vt and vt:get_method('get_GameObject') then local go=attempt('go_call:'..f,function() return v:call('get_GameObject') end);if go then return go end end
+        end
+    end
+end
+-- Any weapon type, optionally only the active one. Joint names/positions are candidates.
+local function weapon_joints(weapon,max_joints,name_filter)
+    local result={available=false,entries={}}
+    local list=weapon and weapon:get_field('_WeaponDataList')
+    if not list then return result end
+    local count=list:get_field('_size');local array=list:get_field('_items')
+    if not finite(count) or count<0 or count>32 or not array then return result end
+    local entries=array:get_elements()
+    for i=1,math.min(count,8) do
+        local entry=entries[i];local gm=entry and entry:get_field('WeaponGimmick')
+        if gm and gm:get_field('_IsWeaponOn')==true then
+            local go=entry:get_field('<WeaponGimmickGameObj>k__BackingField');local tr=go and go:call('get_Transform')
+            local item={weapon_type=gm:get_field('<WeaponType>k__BackingField'),index=i,joints={}}
+            local arr=tr and tr:call('get_Joints');local joints=arr and (type(arr)=='table' and arr or arr:get_elements())
+            if joints then
+                item.total=#joints
+                for n=1,math.min(#joints,64) do
+                    local joint=joints[n]
+                    if joint then
+                        local name=attempt('wj_name',function() return tostring(joint:call('get_Name')) end)
+                        if not name_filter or (name and name_filter[name]) then
+                            local point={name=name,position=attempt('wj_pos',function() return vector(joint:call('get_Position')) end),rotation=attempt('wj_rot',function() return quaternion_candidate(joint:call('get_Rotation')) end)}
+                            if point.position and #item.joints<max_joints then item.joints[#item.joints+1]=point;result.available=true end
+                        end
+                    end
+                end
+            end
+            result.entries[#result.entries+1]=item
+        end
+    end
+    return result
+end
+local BLADE_NAMES={root=true,Base=true,Blade_SCL_00=true,Blade_SCL_01=true,Blade_SCL_02=true,Blade_SCL_03=true}
+local WEAPON_WORDS={'wep','weapon','wp_','sword','blade','katana','spear','axe','club','arms'}
+local function enemy_weapon(go,address)
+    if not player_character_type or (enemy_weapon_retry[address] or 0)>now() then return nil end
+    local found=nil
+    for _,typename in ipairs(player_character_type) do
+        if typename:find('via.',1,true)==1 or typename:find('System.',1,true)==1 then break end
+        local comp=attempt('enemy_comp:'..typename,function() return go:call('getComponent(System.Type)',sdk.typeof(typename)) end)
+        if comp then
+            local entity=nil
+            local ctd=comp:get_type_definition()
+            if ctd:get_method('get_CharacterEntity') then entity=attempt('enemy_entity_call',function() return comp:call('get_CharacterEntity') end) end
+            for _,f in ipairs({'<CharacterEntity>k__BackingField','_CharacterEntity','<Entity>k__BackingField','_Entity'}) do
+                if entity then break end
+                entity=attempt('enemy_entity:'..f,function() return comp:get_field(f) end)
+            end
+            local weapon=entity and attempt('enemy_weapon_field',function() return entity:get_field('<Weapon>k__BackingField') end)
+            local joints=weapon and attempt('enemy_weapon_joints',function() return weapon_joints(weapon,24,nil) end)
+            found={component=typename,entity=entity and entity:get_type_definition():get_full_name() or nil,weapon=joints}
+            if joints and joints.available then return found end
+        end
+    end
+    enemy_weapon_retry[address]=now()+1
+    return found
+end
+
+-- 0.29.0: find a GameObject other than the player's inside an object graph (fields only, bounded).
+local function find_other_go(obj,exclude,depth,seen)
+    if not obj or depth<0 then return nil end
+    local ok_addr,addr=pcall(function() return tostring(obj:get_address()) end)
+    if not ok_addr or seen[addr] then return nil end;seen[addr]=true
+    local td=obj:get_type_definition();local n=0
+    for _=1,4 do
+        if not td then break end
+        for _,field in ipairs(td:get_fields()) do
+            if n>=48 then return nil end
+            if not field:is_static() then
+                n=n+1
+                local ft=field:get_type();local ftn=ft:get_full_name()
+                if not primitives[ftn] and not ftn:find('System.',1,true) and ftn~='via.vec3' and ftn~='via.vec4' and not ft:is_value_type() then
+                    local v=attempt('fog:'..ftn,function() return field:get_data(obj) end)
+                    if v and type(v)=='userdata' and v.get_type_definition then
+                        local vt=v:get_type_definition();local vn=vt and vt:get_full_name() or ''
+                        local go=nil
+                        if vn=='via.GameObject' then go=v
+                        elseif vt and vt:get_method('get_GameObject') then go=attempt('fog_go',function() return v:call('get_GameObject') end) end
+                        if go and tostring(go:get_address())~=exclude then return go,td:get_full_name()..'.'..field:get_name() end
+                        if not go and depth>0 then
+                            local found,path=find_other_go(v,exclude,depth-1,seen)
+                            if found then return found,td:get_full_name()..'.'..field:get_name()..'/'..path end
+                        end
+                    end
+                end
+            end
+        end
+        td=td:get_parent_type()
+    end
+end
+local function position_of_go(go)
+    local tr=go and go:call('get_Transform');return tr and vector(tr:call('get_Position'))
+end
+local function nearest_lockon_candidate(entity,exclude,origin)
+    local lock=attempt('lk',function() return entity:get_field('<LockOnSupporter>k__BackingField') end)
+    local list=lock and attempt('lk_list',function() return lock:get_field('_CandidateGameObjectList') end)
+    if not list then return nil end
+    local count=list:get_field('_size');local items=list:get_field('_items')
+    if not finite(count) or count<1 or count>64 or not items then return nil end
+    local best,bestd=nil,1e9;local elements=items:get_elements()
+    for i=1,math.min(count,16) do
+        local c=elements[i]
+        local go=c and find_other_go(c,exclude,0,{})
+        local pos=go and position_of_go(go)
+        if pos and origin then
+            local dx,dy,dz=pos.x-origin.x,pos.y-origin.y,pos.z-origin.z;local d=math.sqrt(dx*dx+dy*dy+dz*dz)
+            if d<bestd then best,bestd=go,d end
+        end
+    end
+    return best,bestd
+end
+local function enemy_entity_of(go)
+    local comps={}
+    for _,typename in ipairs({'app.CharacterBase','app.EnemyCharacter','app.EnemyCharacterBase'}) do
+        local c=attempt('ee_comp:'..typename,function() return go:call('getComponent(System.Type)',sdk.typeof(typename)) end)
+        if c then comps[#comps+1]=c end
+    end
+    if #comps==0 then
+        local arr=attempt('ee_components',function() return go:call('get_Components') end)
+        local list=arr and (type(arr)=='table' and arr or attempt('ee_elems',function() return arr:get_elements() end))
+        for _,c in ipairs(list or {}) do
+            local chain=type_chain(c)
+            for _,n in ipairs(chain) do if n=='app.CharacterBase' then comps[#comps+1]=c;break end end
+            if #comps>0 then break end
+        end
+    end
+    for _,comp in ipairs(comps) do
+        local ctd=comp:get_type_definition()
+        for _,m in ipairs({'get_CharacterEntity','get_Entity','get_CharaEntity'}) do
+            if ctd:get_method(m) then local e=attempt('ee_call:'..m,function() return comp:call(m) end);if e then return e,comp,m end end
+        end
+        for _,f in ipairs({'<CharacterEntity>k__BackingField','_CharacterEntity','<Entity>k__BackingField','_Entity','_CharaEntity'}) do
+            local e=attempt('ee_field:'..f,function() return comp:get_field(f) end);if e then return e,comp,f end
+        end
+        return nil,comp,nil
+    end
+end
+local enemy_resolve_logged={}
+local function target_observation(entity,character)
+    local out={available=false}
+    local pgo=character and attempt('player_go',function() return character:call('get_GameObject') end)
+    local exclude=pgo and tostring(pgo:get_address()) or ''
+    local origin=pgo and attempt('player_pos',function() return position_of_go(pgo) end)
+    local tt=nil
+    local go,path=nil,nil
+    local pti=attempt('parry_target_info',function() return entity:call('get_ParryTargetInfo') end)
+    if pti then go,path=find_other_go(pti,exclude,1,{});if go then out.source='parry_target_info:'..path end end
+    if not go then
+        local guard=attempt('jg',function() return entity:get_field('<JustGuardSupporter>k__BackingField') end)
+        local data=guard and attempt('jg_data',function() return guard:get_field('_Data') end)
+        if data then go,path=find_other_go(data,exclude,1,{});if go then out.source='just_guard_data:'..path end end
+    end
+    if not go then
+        local d;go,d=nearest_lockon_candidate(entity,exclude,origin)
+        if go then out.source='nearest_lockon_candidate';out.distance=d end
+    end
+    if not go then return out end
+    out.address=tostring(go:get_address())
+    out.name=attempt('target_name',function() return tostring(go:call('get_Name')) end)
+    out.is_last_attacker=last_attacker~=nil and last_attacker.go==out.address and now()-last_attacker.clock<2
+    local tr=attempt('target_tr',function() return go:call('get_Transform') end)
+    if tr then
+        out.transform={position=attempt('target_pos',function() return vector(tr:call('get_Position')) end),rotation=attempt('target_rot',function() return quaternion_candidate(tr:call('get_Rotation')) end)}
+        local arr=attempt('target_joints',function() return tr:call('get_Joints') end);local joints=arr and (type(arr)=='table' and arr or arr:get_elements())
+        if joints then
+            local sig=out.address..':'..#joints
+            if sig~=target_sig then
+                target_sig=sig;target_joint_idx={};local names={}
+                for i=1,math.min(#joints,320) do
+                    local j=joints[i];local n=j and attempt('tj_name',function() return tostring(j:call('get_Name')) end)
+                    if n then names[#names+1]=n end
+                end
+                for pass=1,2 do
+                    for i,n in ipairs(names) do
+                        local l=n:lower();local hit=false
+                        if pass==1 then for _,w in ipairs(WEAPON_WORDS) do if l:find(w,1,true) then hit=true;break end end
+                        else hit=l:find('hand',1,true)~=nil end
+                        if hit and #target_joint_idx<20 then target_joint_idx[#target_joint_idx+1]={index=i,name=n} end
+                    end
+                end
+                research('target_skeleton',{name=out.name,address=out.address,source=out.source,total=#joints,names=names,selected=target_joint_idx,type_chain=type_chain(tt)})
+            end
+            out.joints={}
+            for _,ref in ipairs(target_joint_idx) do
+                local j=joints[ref.index]
+                if j then
+                    local p=attempt('tj_pos',function() return vector(j:call('get_Position')) end)
+                    if p then out.joints[#out.joints+1]={name=ref.name,position=p,rotation=attempt('tj_rot',function() return quaternion_candidate(j:call('get_Rotation')) end)} end
+                end
+            end
+        end
+    end
+    local ee,comp,how=attempt('enemy_entity',function() return enemy_entity_of(go) end)
+    if ee then
+        out.entity_type=attempt('ee_type',function() return ee:get_type_definition():get_full_name() end)
+        out.attack_vector=attempt('ee_attack_vec',function() return vector(ee:call('get_AttackVectorDir')) end)
+        out.local_attack_vector=attempt('ee_local_vec',function() return vector(ee:call('get_LastestLocalAttackVector')) end)
+        local weapon=attempt('ee_weapon',function() return ee:get_field('<Weapon>k__BackingField') end)
+        out.weapon=weapon and attempt('ee_weapon_joints',function() return weapon_joints(weapon,24,nil) end) or nil
+    end
+    if not enemy_resolve_logged[out.address] then
+        enemy_resolve_logged[out.address]=true
+        research('enemy_resolve',{name=out.name,source=out.source,component=comp and type_chain(comp) or nil,entity_via=how,entity=ee and type_chain(ee) or nil,
+            component_fields=comp and numeric_fields(comp,80) or nil,entity_fields=ee and numeric_fields(ee,120) or nil,
+            weapon_found=out.weapon and out.weapon.available or false})
+    end
+    out.available=true
+    return out
+end
+local function research_confirmation(entity,character,row)
+    if not research_once.methods then
+        research_once.methods=true
+        local words={'damage','guard','parry','hit','target','lock','attack','reaction','knock','power','level','force'}
+        research('method_survey',{player_entity=method_names('app.cPlayerCharacterEntity',words),guard=method_names('app.cPlayerJustGuardSupporter',words),
+            character_type=player_character_type,entity_type=type_chain(entity)})
+    end
+    local guard=attempt('rs_guard',function() return entity:get_field('<JustGuardSupporter>k__BackingField') end)
+    local lock=attempt('rs_lock',function() return entity:get_field('<LockOnSupporter>k__BackingField') end)
+    local tt=attempt('rs_tt',function() return entity:get_field('_TrackingTarget') end)
+    local pti=attempt('rs_pti',function() return entity:call('get_ParryTargetInfo') end)
+    local data=guard and attempt('rs_jgdata',function() return guard:get_field('_Data') end)
+    local children={}
+    if data then
+        local dtd=data:get_type_definition()
+        for _,field in ipairs(dtd and dtd:get_fields() or {}) do
+            if #children>=4 then break end
+            local ftn=field:get_type():get_full_name()
+            if not field:is_static() and (ftn:find('Attack',1,true) or ftn:find('Info',1,true) or ftn:find('Data',1,true)) then
+                local v=attempt('rs_child',function() return field:get_data(data) end)
+                if v and type(v)=='userdata' and v.get_type_definition then children[#children+1]={field=field:get_name(),fields=numeric_fields(v,80)} end
+            end
+        end
+    end
+    research('parry_confirmed',{parry_target_info=numeric_fields(pti,120),just_guard_data=numeric_fields(data,120),just_guard_children=children,defense=row.defense,action_bits=row.action_bits,action_ids=row.action_ids,knockback=row.parry_knockback_world,
+        guard=numeric_fields(guard,140),lockon=numeric_fields(lock,80),tracking=tt and numeric_fields(tt,60) or nil,tracking_chain=tt and type_chain(tt) or nil,
+        last_attacker=last_attacker})
+end
+local function fast_pose(t)
+    local manager=sdk.get_managed_singleton('app.PlayerManager')
+    local info=manager and manager:call('getControllingPlayer')
+    local entity=info and info:call('get_CharacterEntity');local character=info and info:call('get_Character')
+    if not entity or not character then return end
+    local bits=character:call('getActionState');local defense=classify(bits)
+    local engaged=defense=='parry' or defense=='deflect' or defense=='guard' or (bits & 268435456)~=0
+    if not engaged then
+        if fast_was_active then fast_was_active=false;fast_frames={} end
+        return
+    end
+    fast_was_active=true
+    local began=now()
+    fast_seq=fast_seq+1
+    local weapon=attempt('fast_weapon',function() return entity:get_field('<Weapon>k__BackingField') end)
+    local blades=weapon and attempt('fast_blade',function() return weapon_joints(weapon,8,BLADE_NAMES) end)
+    if blades then
+        blades.clock=t;local swords={}
+        for _,e in ipairs(blades.entries) do if e.weapon_type==0 then swords[#swords+1]=e end end
+        blades.entries=swords;blades.available=#swords>0
+    end
+    local frame_row={seq=fast_seq,clock=t,frame=frame,action_bits=bits,defense=defense,
+        player_transform=attempt('fast_player_tr',function() return transform_of(character) end),
+        camera_transform=attempt('fast_camera',function() return transform_of(sdk.get_primary_camera()) end),
+        player_rig=attempt('fast_rig',function() return player_rig_observation(character) end),
+        blade_joints=blades,target=attempt('fast_target',function() return target_observation(entity,character) end)}
+    if frame_row.player_rig then frame_row.player_rig.clock=t end
+    fast_frames[#fast_frames+1]=frame_row
+    if #fast_frames>2 then table.remove(fast_frames,1) end
+    local confirmations={}
+    for _,h in ipairs(hook_events) do
+        if h.name=='confirmed_defense:parry' and math.abs(t-h.clock)<.3 then confirmations[#confirmations+1]={name=h.name,clock=h.clock,result=h.result,seq=h.seq} end
+    end
+    attempt('write_parry_pose',function() return json.dump_file('onimusha_parry_pose.json',{
+        format=2,probe_version='0.29.0',active=active,token=token,clock=t,
+        pause_observation={available=ui_pause~=nil,is_paused=ui_pause},hook_events=confirmations,
+        sample=frame_row,frames=fast_frames},-1) end)
+    performance.fast_write_ms=(now()-began)*1000
+end
+
 local function record_hook(name, result, context)
     hook_counts[name]=(hook_counts[name] or 0)+1
     if result==false then return end -- Rejected checks are counted, not a blade-lock event.
@@ -712,6 +1063,45 @@ for _,method_name in ipairs({'onHitAttackPostProcess','onHitAttackPreProcess','e
     end)
     hook_status[method_name]=ok and 'installed' or tostring(err)
 end
+-- 0.28.0: incoming hits on the player (attacker and strength candidates). Only hooked when the
+-- first parameter is a managed reference type, so no value is reinterpreted as an object.
+for _,method_name in ipairs({'evHitDamagePreProcess','evHitDamageProcess'}) do
+    local ok,err=pcall(function()
+        local td=sdk.find_type_definition('app.cPlayerCharacterEntity')
+        local method=td and td:get_method(method_name)
+        if not method then error('method unavailable') end
+        local params=method:get_param_types()
+        local first=params and params[1]
+        if not first or first:is_value_type() then error('first parameter is not a reference type') end
+        sdk.hook(method,function(args)
+            if not active or not player_entity_address then return end
+            attempt('incoming:'..method_name,function()
+                local entity=sdk.to_managed_object(args[2])
+                if not entity or tostring(entity:get_address())~=player_entity_address then return end
+                hook_counts['incoming:'..method_name]=(hook_counts['incoming:'..method_name] or 0)+1
+                local hit=sdk.to_managed_object(args[3]);if not hit then return end
+                local owner=nil
+                for _,f in ipairs({'<AttackOwner>k__BackingField','<Attacker>k__BackingField','_Attacker','<AttackerCharacter>k__BackingField','_AttackOwner'}) do
+                    owner=attempt('incoming_owner:'..f,function() return hit:get_field(f) end);if owner then break end
+                end
+                if not research_once['incoming_schema:'..method_name] then
+                    research_once['incoming_schema:'..method_name]=true
+                    research('incoming_schema',{method=method_name,hit=numeric_fields(hit,200),type_chain=type_chain(hit)})
+                end
+                local go=owner and attempt('incoming_owner_go',function() return game_object_of(owner) end)
+                local bits=player_character_object and player_character_object:call('getActionState') or 0
+                local defense=classify(bits)
+                if go then last_attacker={go=tostring(go:get_address()),name=attempt('incoming_name',function() return tostring(go:call('get_Name')) end),clock=now(),owner_type=owner:get_type_definition():get_full_name(),defense=defense} end
+                local t=now()
+                if defense=='parry' or defense=='deflect' or defense=='guard' or (bits & 268435456)~=0 or t>=next_incoming_research then
+                    next_incoming_research=t+.5
+                    research('incoming_hit',{method=method_name,defense=defense,action_bits=bits,hit=numeric_fields(hit,140),owner_chain=owner and type_chain(owner) or nil,attacker=last_attacker})
+                end
+            end)
+        end,function(retval) return retval end)
+    end)
+    hook_status['incoming:'..method_name]=ok and 'installed' or tostring(err)
+end
 -- Exact result registration method discovered in cCharacterAttackInfo metadata.
 do
     local ok,err=pcall(function()
@@ -784,6 +1174,7 @@ local function refresh_control(t)
                 guard_address=nil;player_entity_address=nil;player_character_object=nil;finisher_capture_until=0;next_finisher_motion=0;finisher_motion_cache=nil; hook_seq=0; hook_events={}; hook_counts={};weapon_sound_events={};weapon_sound_seq=0
                 enum_cache={};previous_lifecycle=nil;ui_pause=nil
                 pending_confirmations={};last_confirmation_frame=-1000
+                research_events={};research_seq=0;research_once={};enemy_resolve_logged={};fast_frames={};fast_seq=0;fast_was_active=false;target_sig=nil;target_joint_idx={};enemy_weapon_retry={};last_attacker=nil
                 next_geometry=0;geometry_cache=nil
                 schema_count=0; schema_dirty=true; sample_count=0; contact_cache={};performance={sample_ms=0,full_write_ms=0,fast_write_ms=0,frame_max_ms=0,frames_over50ms=0,frames_over25ms=0};last_render_clock=nil; started=t; started_wall=os.time()
                 until_clock=play_mode and t+30 or t+math.min(600,math.max(5,tonumber(control.seconds) or 90))
@@ -832,6 +1223,7 @@ re.on_application_entry('LateUpdateBehavior',function()
             player_character_object=character
             if character then
                 budget=50
+                if not player_character_type then player_character_type=type_chain(character) end
                 row.action_bits=character:call('getActionState')
                 row.defense=classify(row.action_bits)
                 for i=#pending_confirmations,1,-1 do
@@ -841,6 +1233,7 @@ re.on_application_entry('LateUpdateBehavior',function()
                     elseif row.defense=='parry' or row.defense=='deflect' then
                         if frame-last_confirmation_frame>2 then
                             record_hook('confirmed_defense:'..row.defense,true)
+                            attempt('research_confirmation',function() research_confirmation(entity,character,row) end)
                             last_confirmation_frame=frame
                         end
                         table.remove(pending_confirmations,i)
@@ -989,26 +1382,11 @@ re.on_application_entry('LateUpdateBehavior',function()
         end)
         row.probe_ms=(now()-began)*1000;performance.sample_ms=row.probe_ms
         sample_count=sample_count+1; row.seq=sample_count
-        if not play_mode then
-        -- Small pose-only path: no recursive field/schema data or large event history.
-        local confirmations={}
-        for _,h in ipairs(hook_events) do
-            if h.name=='confirmed_defense:parry' and math.abs(t-h.clock)<.3 then
-                confirmations[#confirmations+1]={name=h.name,clock=h.clock,result=h.result,seq=h.seq}
-            end
-        end
-        local fast_write_began=now()
-        attempt('write_parry_pose',function() return json.dump_file('onimusha_parry_pose.json',{
-            format=1,probe_version='0.27.0',active=active,token=token,clock=t,
-            pause_observation=row.pause_observation,hook_events=confirmations,
-            sample={seq=row.seq,clock=row.clock,action_bits=row.action_bits,
-                player_transform=row.player_transform,camera_transform=row.camera_transform,
-                player_rig=row.player_rig,blade_joints=row.blade_joints}}) end)
-        performance.fast_write_ms=(now()-fast_write_began)*1000
-        else performance.fast_write_ms=0 end
+        -- 0.28.0: the per-frame defense path below replaces the 50ms pose file.
         samples[#samples+1]=row
         if #samples>12 then table.remove(samples,1) end
     end
+    if t>=next_fast then next_fast=t+.011; attempt('fast_pose',function() fast_pose(t) end) end
     if t>=next_write then next_write=t+(play_mode and .05 or .1); publish() end
 end)
 -- A render heartbeat is evidence of a stalled simulation callback, not by

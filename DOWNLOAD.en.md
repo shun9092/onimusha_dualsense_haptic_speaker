@@ -36,7 +36,7 @@ On the [latest release](https://github.com/shun9092/onimusha_dualsense_haptic_sp
 
 - **Just launch the game from Steam.** Haptics, triggers and speaker start automatically.
 - Use the **DualSense speaker** checkbox and volume slider to change the speaker.
-- Click **Haptic versions…** to pick PC or PS5 per feedback. With the game closed, **▶ Try** lets you feel the PS5 version and then the PC version. Click **Save** when done. Everything starts as PC.
+- Click **Haptic versions** to pick PC or PS5 per feedback. With the game closed, **▶ Try** lets you feel the PS5 version and then the PC version. Click **Save** when done. Everything starts as PC.
 - To stop using it for a while, close the game and click **Turn auto-start off**. Click **Turn auto-start on** to use it again.
 
 ## 5. Update

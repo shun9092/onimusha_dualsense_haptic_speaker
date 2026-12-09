@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 import hashlib,json,zipfile,argparse
 root=Path(__file__).resolve().parents[2];manager=root/'work/Manager';package=root/'outputs/Onimusha-InGame-Test-v3.14'
 parser=argparse.ArgumentParser();parser.add_argument('--worker-bin',type=Path,default=manager/'payload-bin');parser.add_argument('--package',type=Path,default=package);parser.add_argument('--output',type=Path,default=manager/'payload.zip');parser.add_argument('--defense',type=Path,default=root/'work/Onimusha-DualSense/distribution/defense_haptics.json');args=parser.parse_args();package=args.package
@@ -21,5 +21,5 @@ config=json.loads((package/'config.json').read_text(encoding='utf-8-sig'));confi
 config_data=json.dumps(config,indent=2).encode('utf8');records=[dict(path=rel,sha256=hashlib.sha256(f.read_bytes()).hexdigest()) for rel,f in files.items()]+[dict(path='config.json',sha256=hashlib.sha256(config_data).hexdigest())]
 with zipfile.ZipFile(args.output,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for rel,f in files.items():z.write(f,rel)
- z.writestr('config.json',config_data);z.writestr('payload-manifest.json',json.dumps(dict(version='3.24.2',files=records),indent=2))
+ z.writestr('config.json',config_data);z.writestr('payload-manifest.json',json.dumps(dict(version='3.26.1',files=records),indent=2))
 print('Payload files',len(records),'ZIP bytes',args.output.stat().st_size)

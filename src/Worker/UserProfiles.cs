@@ -8,7 +8,7 @@ static class UserProfiles
     public static float[] Deflect=[],Clash=[],Blade=[],Guard=[],Projectile=[];
     public static void Load()
     {
-        SheatheRuntime.Load();ParrySpatial.Load();ParryContact.Load();ParryKinematics.Load();ParryMotion.Load();
+        SheatheRuntime.Load();ParrySpatial.Load();ParryContact.Load();ParryKinematics.Load();ParryResearch.Load();ParryMotion.Load();
         var manifest=Files.Read(Files.Data("user_profiles.json"));
         float[] Read(string name)
         {

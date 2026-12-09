@@ -52,6 +52,8 @@ static class SheatheRuntime
     static readonly SheatheVoice voice=new();
     static bool stateSeat;
     static double walkingInsertOnset=.15;
+    // 3.25.0: user asked for the walking/running seat about 0.1 s later (was 0.20 / 0.25 s after the completion cue).
+    const double WalkSeatGrace=.30,RunSeatGrace=.35;
     static double walkingSeconds=.374,standingSeconds=1.027,continuationSeconds=2.30;
     static double insertProgress,lastObserve,armedUntil=double.NegativeInfinity;
     static bool standingOrigin;static double poseGameTime,poseLast;
@@ -66,6 +68,7 @@ static class SheatheRuntime
     static uint seatSound;
     static uint start,seat;static HashSet<uint> cancels=[];
     public static bool Enabled {get;private set;}
+    internal static bool Off; // 3.24.3 user switched sheathe feedback off in the version window
     public static bool Active=>Enabled&&voice.Active;
     public static double LeaseUntil;
     public static long RenderedFrames;
@@ -110,12 +113,12 @@ static class SheatheRuntime
     }
     static bool Locomotion()=>UserObservation.Category==0 && UserObservation.Action is 4 or 5 or 6 or 7 or 9 or 10 or 11 or 16;
     static void Begin(double now)
-    {pendingSeatProgress=double.NaN;armedUntil=double.NegativeInfinity;insertProgress=0;lastObserve=now;startAction=UserObservation.Action;movingContinuation=startAction!=4&&startAction!=6;walkingSession=startAction!=4&&!standingOrigin;runningSession=walkingSession&&startAction==10;voice.SetMoving(walkingSession);voice.Start(now);LastStart=now;Starts++;Files.Log($"Sheathe start: action=0/{startAction}, moving={movingContinuation}");}
+    {if(Off)return;pendingSeatProgress=double.NaN;armedUntil=double.NegativeInfinity;insertProgress=0;lastObserve=now;startAction=UserObservation.Action;movingContinuation=startAction!=4&&startAction!=6;walkingSession=startAction!=4&&!standingOrigin;runningSession=walkingSession&&startAction==10;voice.SetMoving(walkingSession);voice.Start(now);LastStart=now;Starts++;Files.Log($"Sheathe start: action=0/{startAction}, moving={movingContinuation}");}
     static void Complete(double now,string reason="audio_or_explicit"){voice.Seat(now);CompletionReason=reason;Seats++;}
     static void RequestComplete(double now,string reason)
     {
         if(!walkingSession){Complete(now,reason);return;}
-        if(double.IsNaN(pendingSeatProgress)){pendingSeatProgress=insertProgress+(runningSession?.25:.20);pendingSeatReason=reason;}
+        if(double.IsNaN(pendingSeatProgress)){pendingSeatProgress=insertProgress+(runningSession?RunSeatGrace:WalkSeatGrace);pendingSeatReason=reason;}
     }
     static bool CompletionDue()=>walkingSession?insertProgress>=walkingSeconds:movingContinuation&&standingOrigin?poseGameTime>=continuationSeconds:insertProgress>=standingSeconds;
     public static bool CanStart(double now)=>UserObservation.WeaponKnown && UserObservation.SwordReady && !UserObservation.OtherWeaponActive && (UserObservation.Category==0 && UserObservation.Action==4 || now<=armedUntil&&Locomotion()) && now-UserObservation.ObservedAt>=0 && now-UserObservation.ObservedAt<.3;
@@ -142,9 +145,9 @@ static class SheatheRuntime
             if(!standingOrigin&&(movingContinuation||startAction!=4))voice.SetMoving(true);
             insertProgress+=Math.Clamp(now-lastObserve,0,.4)*UserObservation.Rate;lastObserve=now;
             if(walkingSession&&!double.IsNaN(pendingSeatProgress)&&insertProgress>=pendingSeatProgress)
-            {Complete(now,pendingSeatReason+(runningSession?"_plus250ms_run":"_plus200ms_walk"));pendingSeatProgress=double.NaN;return;}
+            {Complete(now,pendingSeatReason+(runningSession?"_plus350ms_run":"_plus300ms_walk"));pendingSeatProgress=double.NaN;return;}
             if((UserObservation.SwordHidden||walkingStop||CompletionDue())&&(!walkingSession||double.IsNaN(pendingSeatProgress)))
-            {RequestComplete(now,UserObservation.SwordHidden?"weapon_hidden":walkingStop?"walking_stop_pose":walkingSession?"walking_calibrated_phase":"standing_calibrated_phase");Files.Log(walkingSession?$"Sheathe completion queued: {MotionProfile}, {(runningSession?250:200)}ms friction grace":$"Sheathe seat: {CompletionReason}; walking=False");}
+            {RequestComplete(now,UserObservation.SwordHidden?"weapon_hidden":walkingStop?"walking_stop_pose":walkingSession?"walking_calibrated_phase":"standing_calibrated_phase");Files.Log(walkingSession?$"Sheathe completion queued: {MotionProfile}, {(runningSession?350:300)}ms friction grace":$"Sheathe seat: {CompletionReason}; walking=False");}
         }
     }
     public static void Sound(JsonNode sound, double probeElapsed, double now)
@@ -165,7 +168,7 @@ static class SheatheRuntime
         if(ev==seatSound.ToString())
         {
             if(voice.Inserting&&walkingSession&&Locomotion()&&!UserObservation.OtherWeaponActive&&insertProgress>=.2&&insertProgress<=1.2)
-            {RequestComplete(now,"walking_seat_audio");Files.Log($"Sheathe completion cue: {MotionProfile} audio, {(runningSession?250:200)}ms friction grace queued");}
+            {RequestComplete(now,"walking_seat_audio");Files.Log($"Sheathe completion cue: {MotionProfile} audio, {(runningSession?350:300)}ms friction grace queued");}
             else if(voice.Inserting&&!walkingSession&&CompletionDue()&&Locomotion()&&!UserObservation.OtherWeaponActive)
             {Complete(now);Files.Log("Sheathe seat: candidate audio event 1607542062");}
         }
@@ -223,10 +226,12 @@ static class SheatheRuntime
             Sound(JsonNode.Parse("""{"event":"1607542062","elapsed":2}""")!,2,now+.4);
             if(!voice.Inserting)throw new Exception("Moving cue must preserve requested extra 100ms friction");
             Observe(now+.55);if(!voice.Inserting)throw new Exception("Walking seat must not arrive before grace");
-            Observe(now+.62);if(voice.Inserting)throw new Exception("Walking seat must complete after 100ms grace");
+            Observe(now+.65);if(!voice.Inserting)throw new Exception("Walking seat waits the extra 0.1 s (3.25.0)");
+            Observe(now+.72);if(voice.Inserting)throw new Exception("Walking seat must complete after the 300ms grace");
             Cancel();UserObservation.Action=6;Sound(JsonNode.Parse("""{"event":"3046094222","elapsed":1}""")!,1,now);Observe(now+.15);Observe(now+.3);Observe(now+.4);
             Observe(now+.55);if(!voice.Inserting)throw new Exception("Walking fallback preserves 100ms grace");
-            Observe(now+.62);if(voice.Inserting)throw new Exception("Walking fallback matches normal completion window");
+            Observe(now+.65);if(!voice.Inserting)throw new Exception("Walking fallback waits the extra 0.1 s");
+            Observe(now+.72);if(voice.Inserting)throw new Exception("Walking fallback matches normal completion window");
             if(CanStart(now+.4))throw new Exception("Later walking sounds must not restart completed fast sheath");
             Cancel();
         }
@@ -249,7 +254,8 @@ static class SheatheRuntime
             UserObservation.Category=0;UserObservation.Action=10;Observe(now+.01);
             Observe(now+.2);Observe(now+.42);Observe(now+.57);
             if(!voice.Inserting||MotionProfile!="running")throw new Exception("Running-only extra150ms must not use walking deadline");
-            Observe(now+.7);if(voice.Inserting)throw new Exception("Running fallback completes after extra150ms");Cancel();
+            Observe(now+.7);if(!voice.Inserting)throw new Exception("Running seat waits the extra 0.1 s (3.25.0)");
+            Observe(now+.8);if(voice.Inserting)throw new Exception("Running fallback completes after the 350ms grace");Cancel();
         }
         if(Enabled)
         {

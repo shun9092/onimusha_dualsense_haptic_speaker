@@ -12,7 +12,7 @@ static class Program
    string? supplied=Option(args,"--game");
    if(int.TryParse(Option(args,"--wait-manager"),out int parentPid)&&parentPid!=Environment.ProcessId){try{using var parent=Process.GetProcessById(parentPid);if(string.Equals(parent.MainModule?.FileName,Environment.ProcessPath,StringComparison.OrdinalIgnoreCase))parent.WaitForExit(5000);}catch(ArgumentException){}}
    if(args.FirstOrDefault()=="--render-versions"&&supplied!=null){
-    try{using var v=new VersionWindow(supplied);v.CreateControl();v.Show();Application.DoEvents();if(args.Contains("--scroll-end")){v.ScrollToEnd();Application.DoEvents();}using var bitmap=new Bitmap(v.Width,v.Height);v.DrawToBitmap(bitmap,new Rectangle(0,0,v.Width,v.Height));bitmap.Save(args[1]);v.Hide();return 0;}
+    try{using var v=new VersionWindow(supplied);v.CreateControl();v.Show();Application.DoEvents();if(args.Contains("--expand")){v.ExpandAll();Application.DoEvents();}if(args.Contains("--scroll-end")){v.ScrollToEnd();Application.DoEvents();}using var bitmap=new Bitmap(v.Width,v.Height);v.DrawToBitmap(bitmap,new Rectangle(0,0,v.Width,v.Height));bitmap.Save(args[1]);v.Hide();return 0;}
     catch(Exception e){File.WriteAllText(args[1]+".error.txt",e.ToString());return 1;}
    }
    if(args.FirstOrDefault()=="--render-preview"){
